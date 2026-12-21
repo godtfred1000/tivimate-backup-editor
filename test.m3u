@@ -1,0 +1,19 @@
+#EXTM3U
+#EXTINF:-1 tvg-id="test.1.1" group-title="Nyheter",Test Nyheter 1
+https://example.invalid/1/1.m3u8
+#EXTINF:-1 tvg-id="test.1.2" group-title="Nyheter",Test Nyheter 2
+https://example.invalid/1/2.m3u8
+#EXTINF:-1 tvg-id="test.1.3" group-title="Nyheter",Test Nyheter 3
+https://example.invalid/1/3.m3u8
+#EXTINF:-1 tvg-id="test.2.1" group-title="Sport",Test Sport 1
+https://example.invalid/2/1.m3u8
+#EXTINF:-1 tvg-id="test.2.2" group-title="Sport",Test Sport 2
+https://example.invalid/2/2.m3u8
+#EXTINF:-1 tvg-id="test.2.3" group-title="Sport",Test Sport 3
+https://example.invalid/2/3.m3u8
+#EXTINF:-1 tvg-id="test.3.1" group-title="Film",Test Film 1
+https://example.invalid/3/1.m3u8
+#EXTINF:-1 tvg-id="test.3.2" group-title="Film",Test Film 2
+https://example.invalid/3/2.m3u8
+#EXTINF:-1 tvg-id="test.3.3" group-title="Film",Test Film 3
+https://example.invalid/3/3.m3u8
