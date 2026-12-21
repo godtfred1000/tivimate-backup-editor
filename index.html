@@ -2,7 +2,24 @@
 <header><div class="brand"><span class="mark">▶</span><div><h1>TiviMate Backup Editor</h1><small>Mac / Windows · TiviMate 5.3.3 · v2.0.1 Public</small></div></div><div class="top"><select id="language" aria-label="Language"><option value="no">Norsk</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option></select><button id="donateBtn">Støtt utviklingen</button><span id="status">Ikke innlogget</span><button id="logout" hidden>Logg ut</button><button id="quitBtn">Avslutt editoren</button></div></header>
 <main>
 <section id="login" class="panel center"><h2>Åpne editoren</h2><p>Backupen behandles lokalt på denne datamaskinen.</p><form id="loginForm"><label>Passord<input type="password" id="password" required autocomplete="current-password"></label><button class="primary">Logg inn</button></form></section>
-<section id="importPanel" class="panel center" hidden><h2>Importer TiviMate-backup</h2><p>Velg en .tmb-fil opprettet i 5.3.3. Originalen blir ikke endret.</p><input type="file" id="file" accept=".tmb"><button id="importBtn" class="primary">Importer backup</button></section>
+<section id="importPanel" class="panel center" hidden><h2>Importer TiviMate-backup</h2><p>Velg en .tmb-fil opprettet i 5.3.3. Originalen blir ikke endret.</p><input type="file" id="file" accept=".tmb"><button id="importBtn" class="primary">Importer backup</button><button id="xtOpen">Xtream API · Direkte-TV</button></section>
+<dialog id="xt">
+<div class="dialogActions"><h2>Xtream API · Direkte-TV</h2><button id="xtClose">Lukk</button></div>
+<form id="xtLogin" autocomplete="off">
+<label>Serveradresse<input id="xtServer" required type="url" placeholder="https://example.org:8443"></label>
+<label>Brukernavn<input id="xtUser" required></label>
+<label>Passord<input id="xtPass" type="password" required autocomplete="new-password"></label>
+<button class="primary">Hent kanaler</button>
+</form>
+<p id="xtStatus" role="status"></p>
+<div hidden id="xtEditor">
+<p>Endringer gjelder bare den lokale M3U-filen. Filen inneholder innloggingen din. Ikke del den.</p>
+<div class="xtBar"><select id="xtFilter"></select><input type="search" id="xtSearch" placeholder="Søk etter kanal"><button id="xtRename">Endre gruppenavn</button></div>
+<div class="xtBar"><button id="xtAll">Ta med treff</button><button id="xtNone">Utelat treff</button><span id="xtCount"></span></div>
+<div class="xtTable"><table><thead><tr><th>Ta med</th><th>Kanalnavn</th><th>Gruppe</th><th>EPG-ID</th></tr></thead><tbody id="xtRows"></tbody></table></div>
+<div class="xtBar"><button id="xtPrev">←</button><span id="xtPage"></span><button id="xtNext">→</button><button class="primary" id="xtSave">Eksporter M3U</button></div>
+</div></dialog>
+
 <section id="workspace" hidden>
 <div class="toolbar"><label>Spilleliste <select id="playlist"></select></label><div class="actions"><button id="newBackup">Ny backup</button><button id="epgBtn">EPG-kilder</button><button id="providerBtn">Leverandørens EPG</button><button id="desktopGuideBtn">Egen EPG</button><button id="auditBtn">Kontroller EPG og logoer</button><button class="primary" id="export">Eksporter .tmb</button></div></div>
 <div class="layout"><aside class="panel groups"><div class="sectionTitle"><h2>Grupper</h2><button id="addGroup" title="Opprett ny gruppe">＋</button></div><input id="groupSearch" placeholder="Søk i grupper"><p class="hint">Dra gruppene for å endre rekkefølgen.</p><div id="groups" class="scroll"></div></aside>

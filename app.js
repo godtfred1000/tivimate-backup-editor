@@ -192,3 +192,106 @@ async function loadGuide(kind,automatic=false){if(guideBusy)return;guideBusy=tru
 $('loadGuideFile').onclick=()=>loadGuide('file');$('loadGuideUrl').onclick=()=>loadGuide('url');$('loadProvider').onclick=()=>loadGuide('provider');
 $('quitBtn').onclick=run(async()=>{if(confirm(t('Avslutte editoren? Eksporter endringene først.'))){await api('desktop/quit',{});document.body.replaceChildren(el('p',t('Editoren er avsluttet. Du kan lukke dette nettleservinduet.')));}});
 init();
+
+// Xtream lives only in this dialog. No provider data enters backup autosave.
+;(()=>{
+ const dialog=$('xt'), form=$('xtLogin'), filter=$('xtFilter'), search=$('xtSearch');
+ let rows=[], matches=[], offset=0, prefix='', dirty=false, generation=0;
+ function close(){
+  if(!dirty||confirm(t('Forkaste endringene i spillelisten?')))dialog.close();
+ }
+ $('xtOpen').onclick=()=>dialog.showModal();
+ $('xtClose').onclick=close;
+ dialog.oncancel=e=>{e.preventDefault();close()};
+ dialog.onclose=()=>{
+  generation++; rows=[]; matches=[]; prefix=''; dirty=false;
+  form.reset(); form.hidden=false; form.querySelector('button').disabled=false;
+  $('xtEditor').hidden=true; $('xtRows').replaceChildren(); filter.replaceChildren();
+  search.value=''; $('xtStatus').textContent='';
+ };
+ function groups(selected=''){
+  const all=[...new Set(rows.map(r=>r.group))];
+  filter.replaceChildren(option('',t('Alle grupper')),...all.map(g=>option(g,g)));
+  filter.value=all.includes(selected)?selected:'';
+  $('xtRename').disabled=!filter.value;
+ }
+ function count(){
+  const n=rows.filter(r=>r.include).length;
+  $('xtCount').textContent=t('Valgt')+' '+n+' / '+rows.length;
+  $('xtSave').disabled=!n;
+ }
+ function render(start=0){
+  const query=search.value.toLowerCase();
+  matches=rows.filter(r=>(!filter.value||filter.value===r.group)&&r.name.toLowerCase().includes(query));
+  offset=matches.length?Math.max(0,Math.min(start,Math.floor((matches.length-1)/50)*50)):0;
+  $('xtRename').disabled=!filter.value;
+  $('xtPrev').disabled=!offset; $('xtNext').disabled=offset+50>=matches.length;
+  $('xtPage').textContent=matches.length?(offset+1)+'–'+Math.min(offset+50,matches.length)+' / '+matches.length:'0';
+  const body=$('xtRows'); body.replaceChildren();
+  for(const row of matches.slice(offset,offset+50)){
+   const tr=body.insertRow();
+   for(const key of ['include','name','group','epg']){
+    const input=el('input');tr.insertCell().append(input);
+    input.setAttribute('aria-label',dialog.querySelectorAll('th')[input.parentNode.cellIndex].textContent);
+    if(key==='include'){
+     input.type='checkbox';input.checked=row.include;
+     input.onchange=()=>{row.include=input.checked;dirty=true;count()};
+    }else{
+     input.value=row[key];
+     input.oninput=()=>{row[key]=input.value;dirty=true};
+     if(key==='group')input.onchange=()=>{
+      row.group=input.value=input.value.trim()||t('Uten gruppe');
+      groups(filter.value);
+     };
+    }
+   }
+  }
+  count();
+ }
+ search.oninput=filter.onchange=()=>render();
+ $('xtPrev').onclick=()=>render(offset-50);
+ $('xtNext').onclick=()=>render(offset+50);
+ for(const id of ['xtAll','xtNone'])$(id).onclick=()=>{
+  matches.forEach(r=>r.include=id==='xtAll');dirty=true;render(offset);
+ };
+ $('xtRename').onclick=()=>{
+  const group=filter.value, name=prompt(t('Endre gruppenavn'),group)?.trim();
+  if(!name||!group)return;
+  for(const row of rows)if(row.group===group)row.group=name;
+  dirty=true;groups(name);render();
+ };
+ form.onsubmit=async e=>{
+  e.preventDefault();
+  const server=$('xtServer').value.replace(/\/+$/,'');
+  const user=$('xtUser').value, password=$('xtPass').value;
+  const allowHttp=/^http:/i.test(server);
+  if(allowHttp&&!confirm(t('HTTP sender innloggingen ukryptert. Fortsette?')))return;
+  const token=++generation;
+  form.querySelector('button').disabled=true;
+  $('xtStatus').textContent=t('Henter kanaler …');
+  try{
+   const data=await api('xtream',{server,user,password,allowHttp});
+   if(token!==generation||!dialog.open)return;
+   prefix=server+'/live/'+encodeURIComponent(user)+'/'+encodeURIComponent(password)+'/';
+   rows=data.map(r=>({...r,group:r.group.trim()||t('Uten gruppe'),include:true}));
+   form.reset();form.hidden=true;$('xtEditor').hidden=false;
+   $('xtStatus').textContent='';groups();render();
+  }catch(err){
+   if(token===generation)$('xtStatus').textContent=err.message;
+  }finally{if(token===generation)form.querySelector('button').disabled=false}
+ };
+ $('xtSave').onclick=()=>{
+  const warning=t('Endringer gjelder bare den lokale M3U-filen. Filen inneholder innloggingen din. Ikke del den.');
+  if(!confirm(warning))return;
+  const clean=s=>s.replace(/[\x00-\x1f"\u2028\u2029]/g,' ').trim();
+  const lines=['#EXTM3U'];
+  for(const r of rows)if(r.include){
+   const logo=/^https?:\/\//i.test(r.logo)?clean(r.logo):'';
+   lines.push('#EXTINF:-1 tvg-id="'+clean(r.epg)+'" tvg-logo="'+logo+'" group-title="'+clean(r.group)+'",'+(clean(r.name)||r.id),prefix+r.id+'.ts');
+  }
+  const a=el('a');a.download='Xtream-live.m3u';
+  a.href=URL.createObjectURL(new Blob([lines.join('\n')+'\n'],{type:'audio/x-mpegurl'}));
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+  dirty=false;
+ };
+})();

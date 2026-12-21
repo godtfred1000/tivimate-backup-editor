@@ -367,6 +367,15 @@ class Handler(BaseHTTPRequestHandler):
                 return self.reply(404,{'error':'Ikke funnet.'})
             except Exception:return self.reply(400,{'error':'Kunne ikke lese eller eksportere backupen.'})
     def do_POST(self):
+        if self.path == "/api/xtream":
+            import xtream
+            if not (getattr(self.server, "desktop", False) and self.desktop_guard() and self.session()):
+                return self.reply(403, {"error": "Kun lokal tilgang."})
+            try:
+                channels = xtream.fetch_live(json.loads(self.body()))
+            except Exception:
+                return self.reply(400, {"error": xtream.ERROR})
+            return self.reply(200, channels)
         if not self.desktop_guard():return self.reply(403,{'error':'Kun lokal tilgang.'})
         path=urlparse(self.path).path
         with LOCK:

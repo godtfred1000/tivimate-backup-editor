@@ -1,4 +1,104 @@
 const translations={
+ "Xtream API · Direkte-TV": {
+  "en": "Xtream API · Live TV",
+  "de": "Xtream API · Live-TV",
+  "fr": "Xtream API · TV en direct"
+ },
+ "Serveradresse": {
+  "en": "Server URL",
+  "de": "Serveradresse",
+  "fr": "Adresse du serveur"
+ },
+ "Brukernavn": {
+  "en": "Username",
+  "de": "Benutzername",
+  "fr": "Nom d’utilisateur"
+ },
+ "Hent kanaler": {
+  "en": "Load channels",
+  "de": "Sender laden",
+  "fr": "Charger les chaînes"
+ },
+ "Endringer gjelder bare den lokale M3U-filen. Filen inneholder innloggingen din. Ikke del den.": {
+  "en": "Changes apply only to the local M3U file. It contains your credentials. Keep it private.",
+  "de": "Änderungen gelten nur für die lokale M3U-Datei. Sie enthält Ihre Zugangsdaten. Nicht weitergeben.",
+  "fr": "Les modifications concernent uniquement le fichier M3U local. Il contient vos identifiants. Ne le partagez pas."
+ },
+ "Søk etter kanal": {
+  "en": "Search channels",
+  "de": "Sender suchen",
+  "fr": "Rechercher une chaîne"
+ },
+ "Endre gruppenavn": {
+  "en": "Rename group",
+  "de": "Gruppe umbenennen",
+  "fr": "Renommer le groupe"
+ },
+ "Ta med treff": {
+  "en": "Include matches",
+  "de": "Treffer einschließen",
+  "fr": "Inclure les résultats"
+ },
+ "Utelat treff": {
+  "en": "Exclude matches",
+  "de": "Treffer ausschließen",
+  "fr": "Exclure les résultats"
+ },
+ "Ta med": {
+  "en": "Include",
+  "de": "Einschließen",
+  "fr": "Inclure"
+ },
+ "Gruppe": {
+  "en": "Group",
+  "de": "Gruppe",
+  "fr": "Groupe"
+ },
+ "EPG-ID": {
+  "en": "EPG ID",
+  "de": "EPG-ID",
+  "fr": "ID EPG"
+ },
+ "Eksporter M3U": {
+  "en": "Export M3U",
+  "de": "M3U exportieren",
+  "fr": "Exporter M3U"
+ },
+ "Forkaste endringene i spillelisten?": {
+  "en": "Discard playlist changes?",
+  "de": "Änderungen an der Wiedergabeliste verwerfen?",
+  "fr": "Abandonner les modifications de la liste ?"
+ },
+ "Alle grupper": {
+  "en": "All groups",
+  "de": "Alle Gruppen",
+  "fr": "Tous les groupes"
+ },
+ "Valgt": {
+  "en": "Selected",
+  "de": "Ausgewählt",
+  "fr": "Sélection"
+ },
+ "Uten gruppe": {
+  "en": "Ungrouped",
+  "de": "Ohne Gruppe",
+  "fr": "Sans groupe"
+ },
+ "HTTP sender innloggingen ukryptert. Fortsette?": {
+  "en": "HTTP sends credentials without encryption. Continue?",
+  "de": "HTTP überträgt Zugangsdaten unverschlüsselt. Fortfahren?",
+  "fr": "HTTP envoie vos identifiants sans chiffrement. Continuer ?"
+ },
+ "Henter kanaler …": {
+  "en": "Loading channels …",
+  "de": "Sender werden geladen …",
+  "fr": "Chargement des chaînes…"
+ },
+ "Kunne ikke hente kanaler. Kontroller server, innlogging og abonnement.": {
+  "en": "Could not load channels. Check the server, credentials and subscription.",
+  "de": "Sender konnten nicht geladen werden. Server, Zugangsdaten und Abonnement prüfen.",
+  "fr": "Chargement impossible. Vérifiez le serveur, vos identifiants et votre abonnement."
+ },
  "Vil du også lagre en kopi på Google Disk?": {
   "en": "Also save a copy to Google Drive?",
   "de": "Auch eine Kopie in Google Drive speichern?",

@@ -56,3 +56,8 @@ The app is free; donations are optional. A donation dialog is included. [Support
 
 ## Release checklist
 Verify donation link, run packaged tests on both operating systems, inspect all four interface languages, publish release artifacts and checksums. Do not publish private backups or configuration.
+
+## Xtream API live TV (development build)
+Choose Xtream API on the desktop import screen. Enter the trusted provider base URL including port, username and password. Prefer HTTPS. HTTP discloses credentials in transit. The provider receives two read requests for categories and live streams and may log their URLs. Redirects are disabled.
+
+Filter groups, rename a selected group or edit individual names, groups and EPG IDs. Include/exclude applies to all search results across pages. Export includes all checked channels in provider order, even outside the current filter. This builds a local M3U with standard /live/ MPEG-TS URLs. Keep it private because the links contain credentials. Import it as a local M3U playlist in TiviMate. Edits are lost on close or reload. No provider changes, VOD, series, or .tmb conversion.

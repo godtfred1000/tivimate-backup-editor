@@ -8,3 +8,14 @@ header,.top,.actions{flex-wrap:wrap}
 #donateLink{display:inline-block;color:var(--accent);font-weight:700;padding:10px 0}
 #donateLink[hidden]{display:none}
 #language{min-width:105px}
+
+#xtOpen{margin:8px 0}
+#xt[open]:has(#xtEditor:not([hidden])){width:min(1100px,96vw)}
+#xt h2{margin-right:auto}
+.xtBar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}
+#xtSearch{flex:1;min-width:150px}
+#xtFilter{max-width:40%}
+.xtTable{max-height:45vh;overflow:auto}
+.xtTable input{min-width:145px;padding:6px}
+.xtTable input[type=checkbox]{min-width:0}
+#xtSave{margin-left:auto}

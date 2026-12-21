@@ -1,3 +1,23 @@
+Xtream API · Direkte-TV	Xtream API · Live TV	Xtream API · Live-TV	Xtream API · TV en direct
+Serveradresse	Server URL	Serveradresse	Adresse du serveur
+Brukernavn	Username	Benutzername	Nom d’utilisateur
+Hent kanaler	Load channels	Sender laden	Charger les chaînes
+Endringer gjelder bare den lokale M3U-filen. Filen inneholder innloggingen din. Ikke del den.	Changes apply only to the local M3U file. It contains your credentials. Keep it private.	Änderungen gelten nur für die lokale M3U-Datei. Sie enthält Ihre Zugangsdaten. Nicht weitergeben.	Les modifications concernent uniquement le fichier M3U local. Il contient vos identifiants. Ne le partagez pas.
+Søk etter kanal	Search channels	Sender suchen	Rechercher une chaîne
+Endre gruppenavn	Rename group	Gruppe umbenennen	Renommer le groupe
+Ta med treff	Include matches	Treffer einschließen	Inclure les résultats
+Utelat treff	Exclude matches	Treffer ausschließen	Exclure les résultats
+Ta med	Include	Einschließen	Inclure
+Gruppe	Group	Gruppe	Groupe
+EPG-ID	EPG ID	EPG-ID	ID EPG
+Eksporter M3U	Export M3U	M3U exportieren	Exporter M3U
+Forkaste endringene i spillelisten?	Discard playlist changes?	Änderungen an der Wiedergabeliste verwerfen?	Abandonner les modifications de la liste ?
+Alle grupper	All groups	Alle Gruppen	Tous les groupes
+Valgt	Selected	Ausgewählt	Sélection
+Uten gruppe	Ungrouped	Ohne Gruppe	Sans groupe
+HTTP sender innloggingen ukryptert. Fortsette?	HTTP sends credentials without encryption. Continue?	HTTP überträgt Zugangsdaten unverschlüsselt. Fortfahren?	HTTP envoie vos identifiants sans chiffrement. Continuer ?
+Henter kanaler …	Loading channels …	Sender werden geladen …	Chargement des chaînes…
+Kunne ikke hente kanaler. Kontroller server, innlogging og abonnement.	Could not load channels. Check the server, credentials and subscription.	Sender konnten nicht geladen werden. Server, Zugangsdaten und Abonnement prüfen.	Chargement impossible. Vérifiez le serveur, vos identifiants et votre abonnement.
 Vil du også lagre en kopi på Google Disk?	Also save a copy to Google Drive?	Auch eine Kopie in Google Drive speichern?	Enregistrer aussi une copie sur Google Drive ?
 Velg Google Disk → Min disk → TiviMate → Backups. Backupen kan inneholde innloggingsopplysninger. Bruk en privat mappe.	Choose Google Drive → My Drive → TiviMate → Backups. Backups can contain login details. Use a private folder.	Google Drive → Meine Ablage → TiviMate → Backups auswählen. Sicherungen können Zugangsdaten enthalten. Verwenden Sie einen privaten Ordner.	Choisissez Google Drive → Mon Drive → TiviMate → Backups. La sauvegarde peut contenir des identifiants. Utilisez un dossier privé.
 Lagre kopi via Google Disk for datamaskiner	Save a copy via Drive for desktop	Kopie über Google Drive für Desktop speichern	Enregistrer via Google Drive pour ordinateur
