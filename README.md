@@ -3,6 +3,16 @@ Independent offline desktop utility by Hansen IT Support. Not affiliated with Ti
 
 **English · Norsk · Deutsch · Français** — choose your language in the top bar. The interface defaults to your browser language. Channel names and programme titles remain in the source language.
 
+## Download / Last ned / Herunterladen / Télécharger
+
+### [⬇ macOS — Download DMG (Apple Silicon / M-series)](https://github.com/godtfred1000/tivimate-backup-editor/releases/download/v2.0.0/TiviMate-Backup-Editor-Mac-arm64-v2.0.dmg)
+
+### [⬇ Windows — Download EXE (64-bit)](https://github.com/godtfred1000/tivimate-backup-editor/releases/download/v2.0.0/TiviMate-Backup-Editor-Windows-x64-v2.0-Tested.exe)
+
+[Release v2.0.0 — files and release notes](https://github.com/godtfred1000/tivimate-backup-editor/releases/tag/v2.0.0)
+
+Pre-release · unsigned/not notarized · Mac Intel not included.
+
 ## Compatibility / Kompatibilitet / Kompatibilität / Compatibilité
 - macOS Apple Silicon (arm64); Windows x64.
 - **Input:** a `.tmb` backup originally created in TiviMate **5.3.3**.
