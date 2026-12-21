@@ -28,3 +28,9 @@ header,.top,.actions{flex-wrap:wrap}
 #xtTitle{overflow-wrap:anywhere}
 #xtMove{flex-shrink:0}
 .xtGrip{cursor:grab;color:var(--accent);font-size:20px;padding-right:8px;user-select:none}
+.sources{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;padding:12px 0 22px;border-bottom:1px solid var(--line)}
+.sources button#xtOpen{margin:0}
+.sources button{color:var(--accent);font-weight:600}
+.xtTable img{width:42px;height:30px;object-fit:contain;vertical-align:middle}
+.xtTable td:first-child{min-width:80px}
+#xtSkipped{color:#ffbc86}

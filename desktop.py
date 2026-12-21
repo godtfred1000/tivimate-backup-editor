@@ -13,6 +13,8 @@ import webbrowser
 from pathlib import Path
 from http.server import ThreadingHTTPServer
 import app
+import certifi
+os.environ.setdefault("SSL_CERT_FILE", certifi.where())
 
 def open_editor(url):
     try:
@@ -37,6 +39,19 @@ def self_test(report):
             assert b'paypal.me/godtfred' in op.open(base+'i18n.js',timeout=5).read()
             post('login',{'password':server.password})
             assert json.loads(op.open(base+'api/status',timeout=5).read())['desktop']
+            from test_sources import Demo, sample
+            with ThreadingHTTPServer(('127.0.0.1',0),Demo) as mock:
+                threading.Thread(target=mock.serve_forever,daemon=True).start()
+                try:
+                    result=json.loads(post('xtream',dict(server=f'http://127.0.0.1:{mock.server_port}',user='demo',password='sample',allowHttp=True)))
+                    assert result[0]['group']=='Demo' and result[0]['name']=='Demo HD'
+                    assert b"xtEnter" in op.open(base,timeout=5).read()
+                    root=f'http://127.0.0.1:{mock.server_port}'
+                    assert json.loads(post('m3u',dict(text=sample)))[0]['group']=='Sport, TV'
+                    assert json.loads(post('m3u',dict(server=root+'/list',allowHttp=True)))[0]['epg']=='demo'
+                    channels=json.loads(post('stalker',dict(server=root+'/c/',allowHttp=True,mac='02:00:00:00:00:01')))
+                    assert channels[0]['group']=='Sport' and channels[1]['url']==''
+                finally: mock.shutdown()
             c=sqlite3.connect(':memory:')
             for t in ('channels','channel_groups','playlists','channel_group_options','channel_group_links','channel_manual_positions','tvg_sources'):
                 c.execute('create table '+t+' (id integer primary key)')
@@ -47,7 +62,7 @@ def self_test(report):
             assert next(Path(d).glob('Backups/*/Original.tmb')).read_bytes()==raw
             post('desktop/quit',{});thread.join(10)
             assert not thread.is_alive()
-            Path(report).write_text('PASS: local HTML, login, backup import/export, recovery copy, shutdown')
+            Path(report).write_text('PASS: M3U file + URL, Stalker demo, Xtream demo, local HTML, login, backup import/export, recovery copy, shutdown')
         finally:
             if thread.is_alive():server.shutdown()
             server.server_close()
@@ -60,11 +75,11 @@ def main():
             raise
         return
     if sys.platform=='darwin':
-        home=Path.home()/'Library'/'Application Support'/'TiviMate Backup Editor Public'
+        home=Path.home()/'Library'/'Application Support'/'TiviMate Backup Editor Test 3'
     elif sys.platform=='win32':
-        home=Path(os.environ.get('LOCALAPPDATA', str(Path.home()))) / 'TiviMate Backup Editor Public'
+        home=Path(os.environ.get('LOCALAPPDATA', str(Path.home()))) / 'TiviMate Backup Editor Test 3'
     else:
-        home=Path.home()/'.local'/'share'/'tivimate-backup-editor-public'
+        home=Path.home()/'.local'/'share'/'tivimate-backup-editor-test3'
     home.mkdir(parents=True,exist_ok=True,mode=0o700)
     server=ThreadingHTTPServer(('127.0.0.1',0),app.Handler)
     server.password=secrets.token_urlsafe(32)

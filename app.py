@@ -367,14 +367,19 @@ class Handler(BaseHTTPRequestHandler):
                 return self.reply(404,{'error':'Ikke funnet.'})
             except Exception:return self.reply(400,{'error':'Kunne ikke lese eller eksportere backupen.'})
     def do_POST(self):
-        if self.path == "/api/xtream":
-            import xtream
+        if self.path in ("/api/xtream", "/api/m3u", "/api/stalker"):
+            import xtream, playlist_sources as sources
+            fetch, error = {
+                '/api/xtream': (xtream.fetch_live, xtream.ERROR),
+                '/api/m3u': (sources.m3u, sources.INVALID),
+                '/api/stalker': (sources.stalker, sources.PORTAL)
+            }[self.path]
             if not (getattr(self.server, "desktop", False) and self.desktop_guard() and self.session()):
                 return self.reply(403, {"error": "Kun lokal tilgang."})
             try:
-                channels = xtream.fetch_live(json.loads(self.body()))
+                channels = fetch(json.loads(self.body()))
             except Exception:
-                return self.reply(400, {"error": xtream.ERROR})
+                return self.reply(400, {"error": error})
             return self.reply(200, channels)
         if not self.desktop_guard():return self.reply(403,{'error':'Kun lokal tilgang.'})
         path=urlparse(self.path).path

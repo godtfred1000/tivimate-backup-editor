@@ -1,4 +1,64 @@
 const translations={
+ "Velg importkilde": {
+  "en": "Choose import source",
+  "de": "Importquelle wählen",
+  "fr": "Choisir une source"
+ },
+ "Velg en lokal fil eller skriv inn en nettadresse.": {
+  "en": "Choose a local file or enter a URL.",
+  "de": "Lokale Datei wählen oder URL eingeben.",
+  "fr": "Choisissez un fichier local ou saisissez une URL."
+ },
+ "Registrert MAC-adresse": {
+  "en": "Registered MAC address",
+  "de": "Registrierte MAC-Adresse",
+  "fr": "Adresse MAC enregistrée"
+ },
+ "Bruk bare en registrert enhet. Fyll ut brukernavn og passord hvis portalen krever det.": {
+  "en": "Use a registered device only. Enter a username and password if required by the portal.",
+  "de": "Nur registrierte Geräte verwenden. Benutzername und Passwort eingeben, falls erforderlich.",
+  "fr": "Utilisez un appareil enregistré. Saisissez vos identifiants si le portail les exige."
+ },
+ "Endringer lagres ved eksport. M3U-filen kan inneholde innloggingen din. Ikke del den.": {
+  "en": "Export to save edits. The M3U may contain credentials. Keep it private.",
+  "de": "Zum Speichern exportieren. Die M3U kann Zugangsdaten enthalten. Nicht weitergeben.",
+  "fr": "Exportez pour enregistrer. Le fichier M3U peut contenir vos identifiants. Ne le partagez pas."
+ },
+ "Uten direkte lenke, utelates ved eksport": {
+  "en": "No direct link, excluded from export",
+  "de": "Ohne Direktlink, vom Export ausgeschlossen",
+  "fr": "Sans lien direct, exclues de l’exportation"
+ },
+ "Ingen direkte lenke": {
+  "en": "No direct link",
+  "de": "Kein Direktlink",
+  "fr": "Aucun lien direct"
+ },
+ "Velg enten én fil på maks 32 MiB eller en nettadresse.": {
+  "en": "Choose one file up to 32 MiB or enter a URL.",
+  "de": "Eine Datei bis 32 MiB oder eine URL angeben.",
+  "fr": "Choisissez un fichier de 32 Mio maximum ou une URL."
+ },
+ "Ingen lesbare TV-kanaler. Kontroller M3U-filen eller adressen.": {
+  "en": "No readable TV channels. Check the M3U file or URL.",
+  "de": "Keine lesbaren Sender. M3U-Datei oder URL prüfen.",
+  "fr": "Aucune chaîne lisible. Vérifiez le fichier M3U ou l’URL."
+ },
+ "Portalen avviste forespørselen eller støttes ikke. Kontroller portaladresse og registrert MAC.": {
+  "en": "Portal request failed or unsupported. Check the portal URL and registered MAC.",
+  "de": "Portal nicht erreichbar oder nicht unterstützt. URL und registrierte MAC-Adresse prüfen.",
+  "fr": "Portail inaccessible ou incompatible. Vérifiez l’URL et l’adresse MAC enregistrée."
+ },
+ "Favoritter": {
+  "en": "Favorites",
+  "de": "Favoriten",
+  "fr": "Favoris"
+ },
+ "Merkede favoritter får også en egen gruppe i M3U-filen.": {
+  "en": "Starred channels also appear in a Favorites group in the M3U.",
+  "de": "Markierte Sender erscheinen zusätzlich in einer Favoritengruppe in der M3U-Datei.",
+  "fr": "Les chaînes favorites apparaissent aussi dans un groupe Favoris du fichier M3U."
+ },
  "Legg inn i editoren": {
   "en": "Add to editor",
   "de": "In Editor übernehmen",

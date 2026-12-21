@@ -200,7 +200,23 @@ init();
  function close(){
   if(!dirty||confirm(t('Forkaste endringene i spillelisten?')))dialog.close();
  }
- $('xtOpen').onclick=()=>dialog.showModal();
+ let mode='xtream';
+ function openSource(kind,title){
+  mode=kind;
+  dialog.querySelector('h2').textContent=main.querySelector('strong').textContent=title;
+  $('m3Options').hidden=kind!=='m3u';
+  $('stOptions').hidden=kind!=='stalker';
+  $('stMac').required=kind==='stalker';
+  $('xtAuth').hidden=kind==='m3u';
+  $('xtPass').required=$('xtUser').required=kind==='xtream';
+  $('xtServer').required=kind!=='m3u';
+  $('xtServer').placeholder=kind==='m3u'?'https://example.org/list.m3u':kind==='stalker'?'https://example.org/c/':'https://example.org:8443';
+  dialog.showModal();
+ }
+ $('xtOpen').onclick=()=>openSource('xtream','Xtream API');
+ $('stOpen').onclick=()=>openSource('stalker','Stalker Portal');
+ $('m3Open').onclick=()=>openSource('m3u','M3U / M3U8');
+ $('xtLogos').onchange=()=>render(offset);
  $('xtClose').onclick=close;
  dialog.oncancel=e=>{e.preventDefault();close()};
  const main=$('xtMain'), panel=$('xtEditor'), save=$('xtSave'), bar=save.parentElement;
@@ -216,7 +232,7 @@ init();
   main.querySelector('.actions').append(save);
   save.classList.add('primary');
   filter.hidden=$('xtEnter').hidden=true;
-  $('status').textContent='Xtream API';
+  $('status').textContent=main.querySelector('strong').textContent;
   search.value='';notice('');
   groups();render();
  };
@@ -282,7 +298,7 @@ init();
  };
  dialog.onclose=()=>{if(!inMain)reset()};
  function reset(){
-  generation++; rows=[]; matches=[]; prefix=''; dirty=false;
+  generation++; $('xtLogos').checked=false; rows=[]; matches=[]; prefix=''; dirty=false;
   form.reset(); form.hidden=false; form.querySelector('button').disabled=false;
   $('xtEditor').hidden=true; $('xtRows').replaceChildren(); filter.replaceChildren();
   search.value=''; $('xtStatus').textContent='';
@@ -297,7 +313,10 @@ init();
   const n=rows.filter(r=>r.include).length;
   $('xtCount').textContent=t('Valgt')+' '+n+' / '+rows.length;
   $('xtEnter').textContent=t('Legg inn i editoren')+' ('+n+')';
-  save.disabled=$('xtEnter').disabled=!n;
+  const missing=rows.filter(r=>r.include&&r.url==='').length;
+  $('xtSkipped').textContent=missing?t('Uten direkte lenke, utelates ved eksport')+' · '+missing:'';
+  save.disabled=n===missing;
+  $('xtEnter').disabled=!n;
   $('xtMove').disabled=!matches.some(r=>r.include);
  }
  function render(start=0){
@@ -335,6 +354,11 @@ init();
       input.before(grip);
      }
      input.type='checkbox';input.checked=row.include;
+     if(row.url==='')input.after(el('small',t('Ingen direkte lenke')));
+     if($('xtLogos').checked&&validLogo(row.logo)){
+      const img=el('img');img.alt='';img.loading='lazy';img.referrerPolicy='no-referrer';
+      img.src=row.logo;input.after(img);
+     }
      input.onchange=()=>{row.include=input.checked;dirty=true;count()};
     }else{
      input.value=row[key];
@@ -345,6 +369,10 @@ init();
      };
     }
    }
+   const fav=el('input');fav.type='checkbox';fav.checked=!!row.favorite;
+   fav.setAttribute('aria-label',t('Favoritt'));
+   fav.onchange=()=>{row.favorite=fav.checked;dirty=true};
+   tr.insertCell().append(fav);
   }
   count();
  }
@@ -362,7 +390,11 @@ init();
  };
  form.onsubmit=async e=>{
   e.preventDefault();
-  const server=$('xtServer').value.replace(/\/+$/,'');
+  const server=$('xtServer').value.trim();
+  const file=$('m3File').files[0];
+  if(mode==='m3u'&&(!server===!file||file?.size>33554432)){
+   $('xtStatus').textContent=t('Velg enten én fil på maks 32 MiB eller en nettadresse.');return;
+  }
   const user=$('xtUser').value, password=$('xtPass').value;
   const allowHttp=/^http:/i.test(server);
   if(allowHttp&&!confirm(t('HTTP sender innloggingen ukryptert. Fortsette?')))return;
@@ -370,9 +402,12 @@ init();
   form.querySelector('button').disabled=true;
   $('xtStatus').textContent=t('Henter kanaler …');
   try{
-   const data=await api('xtream',{server,user,password,allowHttp});
+   const source=mode;
+   const payload=source==='m3u'?(file?{text:await file.text()}:{server,allowHttp}):{server,user,password,allowHttp,mac:$('stMac').value};
    if(token!==generation||!dialog.open)return;
-   prefix=server+'/live/'+encodeURIComponent(user)+'/'+encodeURIComponent(password)+'/';
+   const data=await api(source,payload);
+   if(token!==generation||!dialog.open)return;
+   prefix=server.replace(/\/+$/,'')+'/live/'+encodeURIComponent(user)+'/'+encodeURIComponent(password)+'/';
    rows=data.map(r=>({...r,group:r.group.trim()||t('Uten gruppe'),include:true}));
    form.reset();form.hidden=true;$('xtEditor').hidden=false;
    $('xtStatus').textContent='';groups();render();
@@ -381,15 +416,16 @@ init();
   }finally{if(token===generation)form.querySelector('button').disabled=false}
  };
  $('xtSave').onclick=()=>{
-  const warning=t('Endringer gjelder bare den lokale M3U-filen. Filen inneholder innloggingen din. Ikke del den.');
+  const warning=t('Endringer lagres ved eksport. M3U-filen kan inneholde innloggingen din. Ikke del den.')+' '+$('xtSkipped').textContent;
   if(!confirm(warning))return;
   const clean=s=>s.replace(/[\x00-\x1f"\u2028\u2029]/g,' ').trim();
   const lines=['#EXTM3U'];
-  for(const r of rows)if(r.include){
+  for(const r of rows)if(r.include&&r.url!==''){
    const logo=/^https?:\/\//i.test(r.logo)?clean(r.logo):'';
-   lines.push('#EXTINF:-1 tvg-id="'+clean(r.epg)+'" tvg-logo="'+logo+'" group-title="'+clean(r.group)+'",'+(clean(r.name)||r.id),prefix+r.id+'.ts');
+   lines.push('#EXTINF:-1 tvg-id="'+clean(r.epg)+'" tvg-logo="'+logo+'" group-title="'+clean(r.group)+'",'+(clean(r.name)||r.id),r.url??(prefix+r.id+'.ts'));
+   if(r.favorite)lines.push('#EXTINF:-1 tvg-id="'+clean(r.epg)+'" tvg-logo="'+logo+'" group-title="'+t('Favoritter')+'",'+(clean(r.name)||r.id),lines[lines.length-1]);
   }
-  const a=el('a');a.download='Xtream-live.m3u';
+  const a=el('a');a.download=mode+'-live.m3u';
   a.href=URL.createObjectURL(new Blob([lines.join('\n')+'\n'],{type:'audio/x-mpegurl'}));
   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
   dirty=false;

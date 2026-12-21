@@ -61,3 +61,12 @@ Verify donation link, run packaged tests on both operating systems, inspect all 
 Choose Xtream API on the desktop import screen. Enter the trusted provider base URL including port, username and password. Prefer HTTPS. HTTP discloses credentials in transit. The provider receives two read requests for categories and live streams and may log their URLs. Redirects are disabled.
 
 Filter groups, rename a selected group or edit individual names, groups and EPG IDs. Include/exclude applies to all search results across pages. Choose Add to editor to open all checked channels in the main view. Drag groups or channel handles to reorder them. Export includes all checked channels in the current order, even outside the current filter. This builds a local M3U with standard /live/ MPEG-TS URLs. Keep it private because the links contain credentials. Import it as a local M3U playlist in TiviMate. Edits are lost on close or reload. No provider changes, VOD, series, or .tmb conversion.
+
+## Test 3 – separate desktop test build
+The three live playlist sources share the two-pane editor. Select channels, add them to the editor, edit, then export before closing. Favorites are copied into a separate group on export. Hidden (unchecked) channels are omitted. Logo previews are optional and contact remote hosts. EPG IDs are editable. Playlist edits never update a provider or create a TiviMate database.
+
+- M3U/M3U8 accepts UTF-8 channel lists with HTTP(S) streams from a local file or direct URL. Relative paths need a remote list. HLS segments, custom player directives and DRM are not imported.
+- Stalker is experimental. Enter the provider URL or endpoint, your registered MAC and optional account credentials. Only direct HTTP(S) playback links are exported. Device-bound sessions, temporary commands and alternative portal APIs may be incompatible. No playback guarantee.
+- TiviMate backup editing is a separate workflow using the 5.3.3 format.
+
+This local build uses its own data folder. Public download links above are for the older public version.

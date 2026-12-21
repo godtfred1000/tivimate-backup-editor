@@ -1,3 +1,15 @@
+Velg importkilde	Choose import source	Importquelle wählen	Choisir une source
+Velg en lokal fil eller skriv inn en nettadresse.	Choose a local file or enter a URL.	Lokale Datei wählen oder URL eingeben.	Choisissez un fichier local ou saisissez une URL.
+Registrert MAC-adresse	Registered MAC address	Registrierte MAC-Adresse	Adresse MAC enregistrée
+Bruk bare en registrert enhet. Fyll ut brukernavn og passord hvis portalen krever det.	Use a registered device only. Enter a username and password if required by the portal.	Nur registrierte Geräte verwenden. Benutzername und Passwort eingeben, falls erforderlich.	Utilisez un appareil enregistré. Saisissez vos identifiants si le portail les exige.
+Endringer lagres ved eksport. M3U-filen kan inneholde innloggingen din. Ikke del den.	Export to save edits. The M3U may contain credentials. Keep it private.	Zum Speichern exportieren. Die M3U kann Zugangsdaten enthalten. Nicht weitergeben.	Exportez pour enregistrer. Le fichier M3U peut contenir vos identifiants. Ne le partagez pas.
+Uten direkte lenke, utelates ved eksport	No direct link, excluded from export	Ohne Direktlink, vom Export ausgeschlossen	Sans lien direct, exclues de l’exportation
+Ingen direkte lenke	No direct link	Kein Direktlink	Aucun lien direct
+Velg enten én fil på maks 32 MiB eller en nettadresse.	Choose one file up to 32 MiB or enter a URL.	Eine Datei bis 32 MiB oder eine URL angeben.	Choisissez un fichier de 32 Mio maximum ou une URL.
+Ingen lesbare TV-kanaler. Kontroller M3U-filen eller adressen.	No readable TV channels. Check the M3U file or URL.	Keine lesbaren Sender. M3U-Datei oder URL prüfen.	Aucune chaîne lisible. Vérifiez le fichier M3U ou l’URL.
+Portalen avviste forespørselen eller støttes ikke. Kontroller portaladresse og registrert MAC.	Portal request failed or unsupported. Check the portal URL and registered MAC.	Portal nicht erreichbar oder nicht unterstützt. URL und registrierte MAC-Adresse prüfen.	Portail inaccessible ou incompatible. Vérifiez l’URL et l’adresse MAC enregistrée.
+Favoritter	Favorites	Favoriten	Favoris
+Merkede favoritter får også en egen gruppe i M3U-filen.	Starred channels also appear in a Favorites group in the M3U.	Markierte Sender erscheinen zusätzlich in einer Favoritengruppe in der M3U-Datei.	Les chaînes favorites apparaissent aussi dans un groupe Favoris du fichier M3U.
 Legg inn i editoren	Add to editor	In Editor übernehmen	Ajouter à l’éditeur
 Tilbake til import	Back to import	Zurück zum Import	Retour à l’importation
 Flytt valgte treff	Move selected matches	Ausgewählte Treffer verschieben	Déplacer les résultats sélectionnés
