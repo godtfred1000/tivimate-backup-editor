@@ -25,12 +25,18 @@ with start(Provider) as source, start(app.Handler) as editor, sync_playwright() 
         p.locator('#xtRows input').nth(1).fill('Demo HD')
         p.locator('#xtRows input').nth(2).fill('News')
         p.locator('#xtRows input').nth(3).fill('new.id')
+        p.click("#xtEnter")
+        assert p.is_visible("#xtMain") and not p.is_visible("#xt")
+        assert p.locator("#xtGroups button").count()==2
+        p.locator("#xtGroups button").last.click()
+        assert p.locator("#xtRows input").nth(1).input_value()=="Demo HD"
+        p.locator("#xtRows input").nth(1).fill("Main HD")
         with p.expect_download() as dl:
             p.click('#xtSave')
         body=dl.value.path().read_text()
-        assert len(body.splitlines())==3 and 'group-title="News",Demo HD' in body
+        assert len(body.splitlines())==3 and 'group-title="News",Main HD' in body
         assert 'tvg-id="new.id"' in body and '/live/demo/a%26b/51.ts' in body
-        p.click('#xtClose')
+        p.click('#xtBack')
         p.wait_for_function("document.querySelector('#xtRows').childElementCount===0")
         assert p.input_value('#xtPass')==''
         print(lang,'OK')

@@ -1,4 +1,19 @@
 const translations={
+ "Legg inn i editoren": {
+  "en": "Add to editor",
+  "de": "In Editor übernehmen",
+  "fr": "Ajouter à l’éditeur"
+ },
+ "Tilbake til import": {
+  "en": "Back to import",
+  "de": "Zurück zum Import",
+  "fr": "Retour à l’importation"
+ },
+ "Flytt valgte treff": {
+  "en": "Move selected matches",
+  "de": "Ausgewählte Treffer verschieben",
+  "fr": "Déplacer les résultats sélectionnés"
+ },
  "Xtream API · Direkte-TV": {
   "en": "Xtream API · Live TV",
   "de": "Xtream API · Live-TV",

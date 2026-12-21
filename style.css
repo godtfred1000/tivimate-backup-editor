@@ -19,3 +19,12 @@ header,.top,.actions{flex-wrap:wrap}
 .xtTable input{min-width:145px;padding:6px}
 .xtTable input[type=checkbox]{min-width:0}
 #xtSave{margin-left:auto}
+
+#xtGroups button{width:100%;text-align:left}
+#xtGroups small{color:var(--accent)}
+#xtMain .xtTable{max-height:55vh}
+#xtMain .xtTable td{vertical-align:middle}
+#xtMain .xtTable input:not([type=checkbox]){margin:0}
+#xtTitle{overflow-wrap:anywhere}
+#xtMove{flex-shrink:0}
+.xtGrip{cursor:grab;color:var(--accent);font-size:20px;padding-right:8px;user-select:none}

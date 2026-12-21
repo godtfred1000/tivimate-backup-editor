@@ -17,9 +17,16 @@
 <div class="xtBar"><select id="xtFilter"></select><input type="search" id="xtSearch" placeholder="Søk etter kanal"><button id="xtRename">Endre gruppenavn</button></div>
 <div class="xtBar"><button id="xtAll">Ta med treff</button><button id="xtNone">Utelat treff</button><span id="xtCount"></span></div>
 <div class="xtTable"><table><thead><tr><th>Ta med</th><th>Kanalnavn</th><th>Gruppe</th><th>EPG-ID</th></tr></thead><tbody id="xtRows"></tbody></table></div>
-<div class="xtBar"><button id="xtPrev">←</button><span id="xtPage"></span><button id="xtNext">→</button><button class="primary" id="xtSave">Eksporter M3U</button></div>
+<div class="xtBar"><button id="xtPrev">←</button><span id="xtPage"></span><button id="xtNext">→</button><button id="xtSave">Eksporter M3U</button><button class="primary" id="xtEnter">Legg inn i editoren</button></div>
 </div></dialog>
 
+<section hidden id="xtMain">
+<div class="toolbar"><strong>Xtream API · Direkte-TV</strong><div class="actions"><button id="xtBack">Tilbake til import</button></div></div>
+<div class="layout">
+<aside class="panel groups"><h2>Grupper</h2><input type="search" id="xtFind" placeholder="Søk i grupper">
+<p class="hint">Dra gruppene for å endre rekkefølgen.</p><div class="scroll" id="xtGroups"></div></aside>
+<section class="panel channels"><div class="sectionTitle"><h2 id="xtTitle"></h2><button id="xtMove">Flytt valgte treff</button></div>
+<div id="xtPane"></div></section></div></section>
 <section id="workspace" hidden>
 <div class="toolbar"><label>Spilleliste <select id="playlist"></select></label><div class="actions"><button id="newBackup">Ny backup</button><button id="epgBtn">EPG-kilder</button><button id="providerBtn">Leverandørens EPG</button><button id="desktopGuideBtn">Egen EPG</button><button id="auditBtn">Kontroller EPG og logoer</button><button class="primary" id="export">Eksporter .tmb</button></div></div>
 <div class="layout"><aside class="panel groups"><div class="sectionTitle"><h2>Grupper</h2><button id="addGroup" title="Opprett ny gruppe">＋</button></div><input id="groupSearch" placeholder="Søk i grupper"><p class="hint">Dra gruppene for å endre rekkefølgen.</p><div id="groups" class="scroll"></div></aside>

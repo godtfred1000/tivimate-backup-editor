@@ -193,7 +193,7 @@ $('loadGuideFile').onclick=()=>loadGuide('file');$('loadGuideUrl').onclick=()=>l
 $('quitBtn').onclick=run(async()=>{if(confirm(t('Avslutte editoren? Eksporter endringene først.'))){await api('desktop/quit',{});document.body.replaceChildren(el('p',t('Editoren er avsluttet. Du kan lukke dette nettleservinduet.')));}});
 init();
 
-// Xtream lives only in this dialog. No provider data enters backup autosave.
+// Xtream stays in browser memory. No provider data enters backup autosave.
 ;(()=>{
  const dialog=$('xt'), form=$('xtLogin'), filter=$('xtFilter'), search=$('xtSearch');
  let rows=[], matches=[], offset=0, prefix='', dirty=false, generation=0;
@@ -203,7 +203,85 @@ init();
  $('xtOpen').onclick=()=>dialog.showModal();
  $('xtClose').onclick=close;
  dialog.oncancel=e=>{e.preventDefault();close()};
- dialog.onclose=()=>{
+ const main=$('xtMain'), panel=$('xtEditor'), save=$('xtSave'), bar=save.parentElement;
+ let inMain=false, dragged=null;
+ $('xtEnter').onclick=()=>{
+  rows=rows.filter(r=>r.include);
+  if(!rows.length)return;
+  inMain=true;
+  dialog.close();
+  $('importPanel').hidden=true;
+  main.hidden=false;
+  $('xtPane').append(panel);
+  main.querySelector('.actions').append(save);
+  save.classList.add('primary');
+  filter.hidden=$('xtEnter').hidden=true;
+  $('status').textContent='Xtream API';
+  search.value='';notice('');
+  groups();render();
+ };
+ function leave(){
+  if(dirty&&!confirm(t('Forkaste endringene i spillelisten?')))return false;
+  inMain=false;
+  main.hidden=true;
+  dialog.append(panel);
+  bar.insertBefore(save,$('xtEnter'));
+  save.classList.remove('primary');
+  filter.hidden=$('xtEnter').hidden=false;
+  $('xtGroups').replaceChildren();$('xtFind').value='';$('xtTitle').textContent='';
+  dragged=null;reset();show('importPanel');
+  return true;
+ }
+ $('xtBack').onclick=leave;
+ $('logout').addEventListener('click',e=>{
+  if(inMain&&!leave())e.stopImmediatePropagation();
+ },true);
+ window.addEventListener('beforeunload',e=>{
+  if(dirty){e.preventDefault();e.returnValue=''}
+ });
+ function sidebar(){
+  const list=$('xtGroups'), counts=new Map();
+  for(const r of rows)counts.set(r.group,(counts.get(r.group)||0)+1);
+  const y=list.scrollTop;
+  list.replaceChildren();
+  const query=$('xtFind').value.toLowerCase();
+  for(const [name,n] of [['',rows.length],...counts]){
+   if(name&&!name.toLowerCase().includes(query))continue;
+   const b=el('button',undefined,'group'+(filter.value===name?' active':''));
+   b.append(el('span',name||t('Alle grupper')),el('small',n));
+   b.onclick=()=>{filter.value=name;search.value='';render()};
+   if(name){
+    b.draggable=true;
+    b.ondragstart=e=>{dragged=name;e.dataTransfer.setData('text/plain',name)};
+    b.ondragend=()=>dragged=null;
+    b.ondragover=e=>e.preventDefault();
+    b.ondrop=e=>{
+     e.preventDefault();
+     if(typeof dragged!=='string'||dragged===name)return;
+     const order=[...counts.keys()],from=order.indexOf(dragged),to=order.indexOf(name);
+     if(from<0)return;
+     order.splice(from,1);order.splice(to,0,dragged);
+     const rank=new Map(order.map((g,i)=>[g,i]));
+     rows.sort((a,b)=>rank.get(a.group)-rank.get(b.group));
+     dragged=null;dirty=true;groups(filter.value);render();
+    };
+   }
+   list.append(b);
+  }
+  list.scrollTop=y;
+  $('xtTitle').textContent=filter.value||t('Alle grupper');
+ }
+ $('xtFind').oninput=sidebar;
+ $('xtMove').onclick=()=>{
+  const chosen=matches.filter(r=>r.include);
+  if(!chosen.length)return;
+  const name=prompt(t('Flytt valgte treff')+' ('+chosen.length+')')?.trim();
+  if(!name)return;
+  chosen.forEach(r=>r.group=name);
+  search.value=$('xtFind').value='';dirty=true;groups(name);render();
+ };
+ dialog.onclose=()=>{if(!inMain)reset()};
+ function reset(){
   generation++; rows=[]; matches=[]; prefix=''; dirty=false;
   form.reset(); form.hidden=false; form.querySelector('button').disabled=false;
   $('xtEditor').hidden=true; $('xtRows').replaceChildren(); filter.replaceChildren();
@@ -218,7 +296,9 @@ init();
  function count(){
   const n=rows.filter(r=>r.include).length;
   $('xtCount').textContent=t('Valgt')+' '+n+' / '+rows.length;
-  $('xtSave').disabled=!n;
+  $('xtEnter').textContent=t('Legg inn i editoren')+' ('+n+')';
+  save.disabled=$('xtEnter').disabled=!n;
+  $('xtMove').disabled=!matches.some(r=>r.include);
  }
  function render(start=0){
   const query=search.value.toLowerCase();
@@ -227,13 +307,33 @@ init();
   $('xtRename').disabled=!filter.value;
   $('xtPrev').disabled=!offset; $('xtNext').disabled=offset+50>=matches.length;
   $('xtPage').textContent=matches.length?(offset+1)+'–'+Math.min(offset+50,matches.length)+' / '+matches.length:'0';
+  if(inMain)sidebar();
   const body=$('xtRows'); body.replaceChildren();
+  body.closest('.xtTable').scrollTop=0;
   for(const row of matches.slice(offset,offset+50)){
    const tr=body.insertRow();
+   if(inMain){
+    tr.ondragover=e=>{if(dragged&&typeof dragged==='object')e.preventDefault()};
+    tr.ondrop=e=>{
+     if(!dragged||typeof dragged!=='object'||dragged===row)return;
+     e.preventDefault();
+     const from=rows.indexOf(dragged),to=rows.indexOf(row);
+     if(from<0)return;
+     rows.splice(from,1);rows.splice(to,0,dragged);
+     dragged=null;dirty=true;render(offset);
+    };
+   }
    for(const key of ['include','name','group','epg']){
     const input=el('input');tr.insertCell().append(input);
-    input.setAttribute('aria-label',dialog.querySelectorAll('th')[input.parentNode.cellIndex].textContent);
+    input.setAttribute('aria-label',panel.querySelectorAll('th')[input.parentNode.cellIndex].textContent);
     if(key==='include'){
+     if(inMain){
+      const grip=el('span','⠿','xtGrip');
+      grip.draggable=true;
+      grip.ondragstart=e=>{dragged=row;e.dataTransfer.setData('text/plain',row.name)};
+      grip.ondragend=()=>dragged=null;
+      input.before(grip);
+     }
      input.type='checkbox';input.checked=row.include;
      input.onchange=()=>{row.include=input.checked;dirty=true;count()};
     }else{
@@ -241,7 +341,7 @@ init();
      input.oninput=()=>{row[key]=input.value;dirty=true};
      if(key==='group')input.onchange=()=>{
       row.group=input.value=input.value.trim()||t('Uten gruppe');
-      groups(filter.value);
+      groups(filter.value);if(inMain)sidebar();
      };
     }
    }
