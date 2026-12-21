@@ -1,41 +1,27 @@
 name: Build desktop packages
-on:
-  workflow_dispatch:
+on: workflow_dispatch
+permissions:
+  actions: read
+  contents: write
 jobs:
-  build:
-    strategy:
-      matrix:
-        os: [macos-15, windows-latest]
-    runs-on: ${{ matrix.os }}
+  draft:
+    runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/download-artifact@v4
         with:
-          python-version: '3.13'
-      - run: python -m pip install -r requirements.txt pyinstaller
-      - run: python desktop.py --self-test self-test.txt
-      - run: node --test test_logo_checks.js test_i18n.js
-      - shell: python
+          run-id: 50801933713
+          github-token: ${{ github.token }}
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: godtfred1000/tivimate-backup-editor
         run: |
-          import pathlib, subprocess, sys
-          for test in sorted(pathlib.Path(".").glob("test*.py")):
-              subprocess.run([sys.executable, str(test)], check=True)
-      - if: runner.os == 'macOS'
-        run: |
-          python -m PyInstaller --noconfirm --clean --windowed --name "TiviMate Backup Editor Public" --osx-bundle-identifier no.hansenitsupport.tivimatebackupeditor.public --add-data "index.html:." --add-data "app.js:." --add-data "i18n.js:." --add-data "LICENSE:." --add-data "style.css:." desktop.py
-          "dist/TiviMate Backup Editor Public.app/Contents/MacOS/TiviMate Backup Editor Public" --self-test frozen-test.txt
-          grep -q "^PASS:" frozen-test.txt
-          test "$(uname -m)" = arm64
-          hdiutil create -volname "TiviMate Backup Editor Public" -srcfolder "dist/TiviMate Backup Editor Public.app" -format UDZO TiviMate-Backup-Editor-Mac.dmg
-      - if: runner.os == 'Windows'
-        run: |
-          python -m PyInstaller --noconfirm --clean --onefile --name TiviMate-Backup-Editor-Windows-x64 --add-data "index.html;." --add-data "app.js;." --add-data "i18n.js;." --add-data "LICENSE;." --add-data "style.css;." desktop.py
-          & dist/TiviMate-Backup-Editor-Windows-x64.exe --self-test frozen-test.txt
-          if (-not (Select-String -Path frozen-test.txt -Pattern "^PASS:")) { exit 1 }
-      - uses: actions/upload-artifact@v4
-        with:
-          name: editor-${{ runner.os }}
-          path: |
-            *.dmg
-            dist/*.exe
-            *test.txt
+          set -eu
+          find . -type f
+          for os in macOS Windows; do
+            grep '^PASS:' editor-$os/self-test.txt
+            grep '^PASS:' editor-$os/frozen-test.txt
+          done
+          mv editor-macOS/*.dmg TiviMate-Backup-Editor-Mac-arm64-v2.0.1.dmg
+          mv editor-Windows/dist/*.exe TiviMate-Backup-Editor-Windows-x64-v2.0.1.exe
+          sha256sum *.dmg *.exe | tee SHA256SUMS.txt
+          gh release create v2.0.1 --draft --prerelease --target b139ec5c1b53a4eeb0c6f0374613ab8fe30bdfdb --title 'TiviMate Backup Editor 2.0.1 – Public' --notes 'Language switching fix' *.dmg *.exe SHA256SUMS.txt
