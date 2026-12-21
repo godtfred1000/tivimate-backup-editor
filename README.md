@@ -5,7 +5,9 @@ Independent offline desktop utility by Hansen IT Support. Not affiliated with Ti
 
 ## Compatibility / Kompatibilitet / Kompatibilität / Compatibilité
 - macOS Apple Silicon (arm64); Windows x64.
-- TiviMate **5.3.3** legacy .tmb backup format. **Native 6.0 (format v2) backups cannot be opened.**
+- **Input:** a `.tmb` backup originally created in TiviMate **5.3.3**.
+- **Output:** a new legacy `.tmb` backup, intended for restoration in TiviMate 5.3.3 or migration to TiviMate 6.0.0. Restoration of 5.3.3 backups in **6.0.0 Beta 2** has been [reported by users](https://www.reddit.com/r/TiviMate/comments/1ymc2su/tivimate_600_beta_2/); restoration of editor-modified files in that beta has not been independently verified for all devices/builds.
+- **Not supported by the editor:** opening or editing backups originally created in TiviMate 6.0.0 (format v2). Keep a copy of the original backup before upgrading.
 - No playlist, channel streams, personal EPG URL, or backup is included.
 - No Raspberry Pi, Cloudflare or remote server integration. All edits are local. Fetching a chosen XMLTV URL or showing remote logos makes network requests to those sources.
 - This is the public release based on the public 1.8 editor, not the private 1.9.x edition.
@@ -14,16 +16,16 @@ Independent offline desktop utility by Hansen IT Support. Not affiliated with Ti
 1. Open the Mac app or Windows executable. Your browser opens a local editor automatically.
 2. Import a copy of your own 5.3.3 .tmb backup.
 3. Edit channel names, groups, favourites and visibility; reorder groups and channels. Load your own or your provider’s EPG to inspect matches and fill missing or broken logos. Working original logos are protected.
-4. Export a new .tmb and restore it in TiviMate. Keep your original backup.
+4. Export a new .tmb and restore it in TiviMate 5.3.3, or try restoring it in 6.0.0 Beta 2. Keep your original backup.
 
-The Mac build is ad-hoc signed, not Apple-notarized; Windows is not code-signed. Verify the source and checksums before running. Native Windows execution must be tested on Windows before release.
+The Mac build is ad-hoc signed, not Apple-notarized; Windows is not code-signed. Verify the source and checksums before running. Packaged self-tests passed on macOS and Windows through GitHub Actions; manual testing with real backups is still recommended.
 
 ## Norsk
-Åpne programmet, velg Norsk og importer din egen 5.3.3-backup. Rediger grupper, kanaler, logoer og EPG-koblinger. Eksporter en ny .tmb. Originalen endres ikke. TiviMate 6.0-backuper støttes ikke.
+Åpne programmet, velg Norsk og importer din egen 5.3.3-backup. Rediger grupper, kanaler, logoer og EPG-koblinger. Eksporter en ny .tmb. Originalen endres ikke. Den eksporterte 5.3.3-backupen kan også forsøkes gjenopprettet i TiviMate 6.0.0 Beta 2, hvor brukere har rapportert at eldre backuper kan importeres. Editorens eksport er ikke verifisert på alle 6.0.0-enheter. Backuper opprettet direkte i 6.0.0 (format v2) kan ikke åpnes i editoren.
 ## Deutsch
-Öffnen Sie die App, wählen Sie Deutsch und importieren Sie Ihre eigene 5.3.3-Sicherung. Bearbeiten Sie Gruppen, Sender, Logos und EPG-Zuordnungen. Exportieren Sie eine neue .tmb-Datei. Das Original bleibt unverändert. Sicherungen aus TiviMate 6.0 werden nicht unterstützt.
+Öffnen Sie die App, wählen Sie Deutsch und importieren Sie Ihre eigene 5.3.3-Sicherung. Bearbeiten Sie Gruppen, Sender, Logos und EPG-Zuordnungen. Exportieren Sie eine neue .tmb-Datei. Das Original bleibt unverändert. Die exportierte 5.3.3-Sicherung kann auch in TiviMate 6.0.0 Beta 2 zur Wiederherstellung versucht werden; Nutzer berichten, dass ältere Sicherungen importiert werden können. Der Export des Editors wurde nicht auf allen 6.0.0-Geräten verifiziert. Direkt in 6.0.0 erstellte Sicherungen (Format v2) kann der Editor nicht öffnen.
 ## Français
-Ouvrez l’application, choisissez Français et importez votre sauvegarde 5.3.3. Modifiez les groupes, chaînes, logos et associations EPG. Exportez un nouveau fichier .tmb. L’original reste intact. Les sauvegardes TiviMate 6.0 ne sont pas prises en charge.
+Ouvrez l’application, choisissez Français et importez votre sauvegarde 5.3.3. Modifiez les groupes, chaînes, logos et associations EPG. Exportez un nouveau fichier .tmb. L’original reste intact. La sauvegarde 5.3.3 exportée peut aussi être essayée dans TiviMate 6.0.0 bêta 2 ; des utilisateurs ont signalé que les anciennes sauvegardes peuvent être restaurées. L’export de l’éditeur n’a pas été vérifié sur tous les appareils 6.0.0. L’éditeur ne peut pas ouvrir les sauvegardes créées directement dans 6.0.0 (format v2).
 
 ## Build from source
 Use Python 3.11+ and install dependencies from requirements.txt. Run desktop.py for development. On macOS, run build-mac.command. On Windows run build-windows.cmd (or the GitHub workflow). Use your own test backup, never commit it.
