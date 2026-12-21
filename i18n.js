@@ -949,10 +949,20 @@ const translations={
   "de": "Sprache wechseln? Die Seite wird neu geladen.",
   "fr": "Changer de langue ? La page sera rechargée."
  },
- "Kun eldre backupformat (testet med 5.3.3) støttes. 6.0 støttes ikke.": {
-  "en": "Only the older backup format (tested with 5.3.3) is supported. 6.0 is not supported.",
-  "de": "Nur das ältere Sicherungsformat (getestet mit 5.3.3) wird unterstützt. 6.0 wird nicht unterstützt.",
-  "fr": "Seul l’ancien format (testé avec 5.3.3) est pris en charge. La version 6.0 ne l’est pas."
+ "Kryptert ZIP-backup som i TiviMate 5.2. Editorens import støtter bare 5.3.3.": {
+  "en": "Encrypted ZIP backup like those from TiviMate 5.2. The editor can only import 5.3.3 backups.",
+  "de": "Verschlüsselte ZIP-Sicherung wie bei TiviMate 5.2. Der Editor kann nur Sicherungen aus 5.3.3 importieren.",
+  "fr": "Sauvegarde ZIP chiffrée comme dans TiviMate 5.2. L’éditeur importe uniquement les sauvegardes de la version 5.3.3."
+ },
+ "Filen ser ut til å bruke format v2 fra TiviMate 6.0. Velg en backup laget i 5.3.3.": {
+  "en": "This looks like the v2 format from TiviMate 6.0. Select a backup created in 5.3.3.",
+  "de": "Die Datei scheint das Format v2 von TiviMate 6.0 zu verwenden. Wählen Sie eine Sicherung aus 5.3.3.",
+  "fr": "Ce fichier semble utiliser le format v2 de TiviMate 6.0. Choisissez une sauvegarde créée avec la version 5.3.3."
+ },
+ "Ukjent eller ufullstendig backup. Velg en original .tmb-fil fra TiviMate 5.3.3.": {
+  "en": "Unknown or incomplete backup. Select an original .tmb file from TiviMate 5.3.3.",
+  "de": "Unbekannte oder unvollständige Sicherung. Wählen Sie eine Originaldatei (.tmb) aus TiviMate 5.3.3.",
+  "fr": "Sauvegarde inconnue ou incomplète. Choisissez un fichier .tmb original de TiviMate 5.3.3."
  },
  "Ugyldig eller ikke støttet backup.": {
   "en": "Invalid or unsupported backup.",

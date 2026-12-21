@@ -52,6 +52,17 @@ def test():
             raw=app.pack({'db':c,'files':{},'flags':b'\x01\x01'})
             c.close()
             assert json.loads(op.open(base+'import',data=raw,timeout=5).read())['ok']
+            active = next(iter(app.SESSIONS.values()))
+            original = active['db']
+            latest = active['backup_dir'] / 'Latest.tmb'
+            before = latest.read_bytes()
+            try:
+                op.open(base+'import', data=bytes([2])+bytes(100), timeout=5)
+            except app.urllib.error.HTTPError as exc:
+                assert exc.code == 400 and 'v2' in json.load(exc)['error']
+            else:
+                raise AssertionError('unexpected v2 import')
+            assert active['db'] is original and latest.read_bytes() == before
             c=next(iter(app.SESSIONS.values()))['db']
             assert req('desktop/provider-sources?p=1')==[{'id':1,'name':'Provider','playlist_id':1}]
             req('desktop/guide-provider',{'playlist':1,'id':1})

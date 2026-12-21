@@ -1,3 +1,4 @@
+import backup_formats as formats
 import os, sqlite3, io, zipfile, hashlib, hmac, secrets, json, time, threading, argparse, tempfile, gzip, urllib.request, shutil
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -13,7 +14,13 @@ MAX=64*1024*1024
 PASSWORD_BYTES=bytes([2,48,98,48,96,13,22,25,55,42,47,2,98,6,4,1,28,13,2,1,64,2,4,108,4,55,6])
 def key(s): return hashlib.pbkdf2_hmac('sha256',PASSWORD_BYTES,s+b'k9Hm4xRpQ2nVbT7w',100000,32)
 def unpack(data):
-    if len(data)<70 or len(data)>MAX or data[0]!=1 or int.from_bytes(data[17:21],'big')!=100000: raise ValueError('Kun eldre backupformat (testet med 5.3.3) støttes. 6.0 støttes ikke.')
+    kind = formats.identify(data) if len(data) <= MAX else formats.UNKNOWN
+    if kind != formats.V1:
+        raise ValueError(formats.ERRORS[kind])
+    return unpack_v1(data)
+
+
+def unpack_v1(data):
     k=key(data[1:17])
     if not hmac.compare_digest(hmac.digest(k,data[:-32],'sha256'),data[-32:]): raise ValueError('Ugyldig eller ikke støttet backup.')
     dec=Cipher(algorithms.AES(k),modes.CTR(data[21:37])).decryptor()
@@ -37,6 +44,13 @@ def unpack(data):
     if not required <= {r[0] for r in conn.execute("select name from sqlite_master where type='table'")}: raise ValueError('Ukjent databasestruktur.')
     return conn,originals,db[18:20]
 def pack(session):
+    kind = session.get('backup_format', formats.V1)
+    if kind != formats.V1:
+        raise ValueError(formats.ERRORS.get(kind, formats.ERRORS[formats.UNKNOWN]))
+    return pack_v1(session)
+
+
+def pack_v1(session):
     c=session['db']
     if c.execute('pragma integrity_check').fetchone()[0]!='ok': raise ValueError('Databasekontroll mislyktes.')
     if hasattr(c,'serialize'):db=c.serialize()
@@ -404,7 +418,7 @@ class Handler(BaseHTTPRequestHandler):
                         save_latest(s,raw)
                     if 'db' in s:s['db'].close()
                     for attr in ('guide_path','guide_url','guide_kind','guide_label','guide_playlist','guide_job'):s.pop(attr,None)
-                    s.update(db=c,files=files,flags=flags);return self.reply(200,{'ok':True})
+                    s.update(db=c,files=files,flags=flags,backup_format=formats.V1);return self.reply(200,{'ok':True})
                 if path=='/api/mutate':
                     if 'db' not in s:raise ValueError('Importer en backup først.')
                     try:

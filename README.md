@@ -16,6 +16,7 @@ Pre-release · unsigned/not notarized · Mac Intel not included.
 ## Compatibility / Kompatibilitet / Kompatibilität / Compatibilité
 - macOS Apple Silicon (arm64); Windows x64.
 - **Input:** a `.tmb` backup originally created in TiviMate **5.3.3**.
+- The editor recognizes encrypted ZIP backups like those from 5.2 and flags possible v2 files from 6.0. Neither format can be imported or exported. A rejected file leaves the current session open.
 - **Output:** a new legacy `.tmb` backup, intended for restoration in TiviMate 5.3.3 or migration to TiviMate 6.0.0. Restoration of 5.3.3 backups in **6.0.0 Beta 2** has been [reported by users](https://www.reddit.com/r/TiviMate/comments/1ymc2su/tivimate_600_beta_2/); restoration of editor-modified files in that beta has not been independently verified for all devices/builds.
 - **Not supported by the editor:** opening or editing backups originally created in TiviMate 6.0.0 (format v2). Keep a copy of the original backup before upgrading.
 - No playlist, channel streams, personal EPG URL, or backup is included.
