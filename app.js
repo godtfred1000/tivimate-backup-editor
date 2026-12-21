@@ -10,6 +10,40 @@ $('loginForm').onsubmit=run(async e=>{e.preventDefault();await api('login',{pass
 $('logout').onclick=run(async()=>{await api('logout',{});show('login');notice(t('Logget ut. Ulagrede endringer er slettet.'))})
 $('importBtn').onclick=run(async()=>{const f=$('file').files[0];if(!f)throw Error(t('Velg en .tmb-fil.'));notice(t('Åpner og kontrollerer backup …'));await api('import',f,true);await load();show('workspace');notice(t('Backup åpnet. Originalfilen er urørt.'));await restoreOwnGuide()})
 $('newBackup').onclick=()=>{if(confirm(t('Bytte backup? Eksporter endringene først.')))show('importPanel')}
+function offerDriveCopy(blob,filename){
+    const dialog=document.createElement('dialog');
+    const save=el('button',t('Lagre kopi via Google Disk for datamaskiner'),'primary');
+    const skip=el('button',t('Nei takk'));
+    const web=el('a',t('Åpne Google Disk'));
+    web.href='https://drive.google.com/drive/my-drive';
+    web.target='_blank';
+    web.rel='noopener noreferrer';
+    const error=el('p','','error');
+    error.setAttribute('role','alert');
+    dialog.append(el('h2',t('Vil du også lagre en kopi på Google Disk?')),
+        el('p',filename),el('p',t('Velg Google Disk → Min disk → TiviMate → Backups. Backupen kan inneholde innloggingsopplysninger. Bruk en privat mappe.')));
+    if(typeof window.showSaveFilePicker==='function')dialog.append(save);
+    dialog.append(el('p',t('Bruker du Disk på nettet? Åpne Backups og last opp den nedlastede filen manuelt.')),web,error,skip);
+    skip.onclick=()=>dialog.close();
+    dialog.onclose=()=>dialog.remove();
+    dialog.oncancel=e=>{if(save.disabled)e.preventDefault()};
+    save.onclick=async()=>{
+        save.disabled=skip.disabled=true;
+        error.textContent='';
+        try{
+            const handle=await window.showSaveFilePicker({id:'tivimate-backups',suggestedName:filename});
+            const writer=await handle.createWritable();
+            await writer.write(blob);
+            await writer.close();
+            notice(t('Kopien er lagret i valgt mappe. Sjekk synkroniseringen i Google Disk.'));
+            dialog.close();
+        }catch(err){
+            if(err.name!=='AbortError')error.textContent=t('Kunne ikke lagre kopien. Prøv igjen eller last opp filen manuelt.');
+        }finally{save.disabled=skip.disabled=false;}
+    };
+    document.body.append(dialog);
+    dialog.showModal();
+}
 $('export').onclick=run(async()=>{
     $('export').disabled=true;
     notice(t('Lagrer gjeldende backup med alle endringer …'));
@@ -18,9 +52,11 @@ $('export').onclick=run(async()=>{
         if(!res.ok)throw Error(t('Kunne ikke eksportere backupen.'));
         const filename=res.headers.get('Content-Disposition')?.match(/filename="([^"]+)"/)?.[1];
         if(!filename)throw Error(t('Eksport mangler filnavn.'));
-        const url=URL.createObjectURL(await res.blob());
+        const blob=await res.blob();
+        const url=URL.createObjectURL(blob);
         const a=document.createElement('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);
         notice(t('Backup eksportert: ')+filename+t(' (og lagret lokalt som Latest.tmb).'));
+        offerDriveCopy(blob,filename);
     }finally{$('export').disabled=false;}
 });
 async function load(){activeGuide=null;mainAudit.clear();$('guideState').textContent=t('EPG ikke kontrollert');playlists=await api('playlists');epgs=await api('epg');$('playlist').replaceChildren(...playlists.map(x=>option(x.id,x.name)));p=Number($('playlist').value);g=null;await refresh()}

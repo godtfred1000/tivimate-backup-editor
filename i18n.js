@@ -1,4 +1,44 @@
 const translations={
+ "Vil du også lagre en kopi på Google Disk?": {
+  "en": "Also save a copy to Google Drive?",
+  "de": "Auch eine Kopie in Google Drive speichern?",
+  "fr": "Enregistrer aussi une copie sur Google Drive ?"
+ },
+ "Velg Google Disk → Min disk → TiviMate → Backups. Backupen kan inneholde innloggingsopplysninger. Bruk en privat mappe.": {
+  "en": "Choose Google Drive → My Drive → TiviMate → Backups. Backups can contain login details. Use a private folder.",
+  "de": "Google Drive → Meine Ablage → TiviMate → Backups auswählen. Sicherungen können Zugangsdaten enthalten. Verwenden Sie einen privaten Ordner.",
+  "fr": "Choisissez Google Drive → Mon Drive → TiviMate → Backups. La sauvegarde peut contenir des identifiants. Utilisez un dossier privé."
+ },
+ "Lagre kopi via Google Disk for datamaskiner": {
+  "en": "Save a copy via Drive for desktop",
+  "de": "Kopie über Google Drive für Desktop speichern",
+  "fr": "Enregistrer via Google Drive pour ordinateur"
+ },
+ "Bruker du Disk på nettet? Åpne Backups og last opp den nedlastede filen manuelt.": {
+  "en": "Using Drive on the web? Open Backups and manually upload the downloaded file.",
+  "de": "Google Drive im Web? Öffnen Sie Backups und laden Sie die heruntergeladene Datei manuell hoch.",
+  "fr": "Vous utilisez Drive sur le Web ? Ouvrez Backups et importez manuellement le fichier téléchargé."
+ },
+ "Åpne Google Disk": {
+  "en": "Open Google Drive",
+  "de": "Google Drive öffnen",
+  "fr": "Ouvrir Google Drive"
+ },
+ "Nei takk": {
+  "en": "No thanks",
+  "de": "Nein danke",
+  "fr": "Non merci"
+ },
+ "Kopien er lagret i valgt mappe. Sjekk synkroniseringen i Google Disk.": {
+  "en": "Copy saved in the selected folder. Check sync in Google Drive.",
+  "de": "Kopie im gewählten Ordner gespeichert. Prüfen Sie die Synchronisierung in Google Drive.",
+  "fr": "Copie enregistrée dans le dossier choisi. Vérifiez la synchronisation dans Google Drive."
+ },
+ "Kunne ikke lagre kopien. Prøv igjen eller last opp filen manuelt.": {
+  "en": "Could not save the copy. Retry or upload manually.",
+  "de": "Kopie konnte nicht gespeichert werden. Versuchen Sie es erneut oder laden Sie die Datei manuell hoch.",
+  "fr": "Impossible d’enregistrer la copie. Réessayez ou importez le fichier manuellement."
+ },
  "Ikke innlogget": {
   "en": "Not signed in",
   "de": "Nicht angemeldet",

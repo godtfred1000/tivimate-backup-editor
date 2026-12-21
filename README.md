@@ -30,6 +30,9 @@ Pre-release · unsigned/not notarized · Mac Intel not included.
 
 The Mac build is ad-hoc signed, not Apple-notarized; Windows is not code-signed. Verify the source and checksums before running. Packaged self-tests passed on macOS and Windows through GitHub Actions; manual testing with real backups is still recommended.
 
+## Optional Google Drive copy
+After each export, Chrome and Edge can save the same file in your synced Google Drive folder. Choose My Drive → TiviMate → Backups in Drive for desktop. Check that sync finishes before restoring. With Drive on the web, open Backups and upload the downloaded file manually. Keep backups private because they may contain provider credentials.
+
 ## Norsk
 Åpne programmet, velg Norsk og importer din egen 5.3.3-backup. Rediger grupper, kanaler, logoer og EPG-koblinger. Eksporter en ny .tmb. Originalen endres ikke. Den eksporterte 5.3.3-backupen kan også forsøkes gjenopprettet i TiviMate 6.0.0 Beta 2, hvor brukere har rapportert at eldre backuper kan importeres. Editorens eksport er ikke verifisert på alle 6.0.0-enheter. Backuper opprettet direkte i 6.0.0 (format v2) kan ikke åpnes i editoren.
 ## Deutsch
