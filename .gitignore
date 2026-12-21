@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+*.tmb
+*.xml
+*.xml.gz
+*.log
+*.env
+*.dmg
+*.exe
+*.zip
+password.txt
+Own-EPG.json
+.build-venv/
+dist/
+build/
+win-build/
+*.spec

@@ -1,0 +1,232 @@
+Ikke innlogget	Not signed in	Nicht angemeldet	Non connecté
+Backup åpnet	Backup opened	Sicherung geöffnet	Sauvegarde ouverte
+Klar til import	Ready to import	Bereit zum Import	Prêt à importer
+Logg ut	Sign out	Abmelden	Se déconnecter
+Avslutt editoren	Exit editor	Editor beenden	Quitter l’éditeur
+Åpne editoren	Open editor	Editor öffnen	Ouvrir l’éditeur
+Backupen behandles lokalt på denne datamaskinen.	The backup is processed locally on this computer.	Die Sicherung wird lokal auf diesem Computer verarbeitet.	La sauvegarde est traitée localement sur cet ordinateur.
+Passord	Password	Passwort	Mot de passe
+Logg inn	Sign in	Anmelden	Se connecter
+Importer TiviMate-backup	Import TiviMate backup	TiviMate-Sicherung importieren	Importer une sauvegarde TiviMate
+Velg en .tmb-fil opprettet i 5.3.3. Originalen blir ikke endret.	Choose a .tmb file created in 5.3.3. The original stays unchanged.	Wählen Sie eine .tmb-Datei aus 5.3.3. Das Original bleibt unverändert.	Choisissez un fichier .tmb créé avec 5.3.3. L’original reste intact.
+Importer backup	Import backup	Sicherung importieren	Importer la sauvegarde
+Spilleliste	Playlist	Wiedergabeliste	Liste de lecture
+Ny backup	New backup	Neue Sicherung	Nouvelle sauvegarde
+EPG-kilder	EPG sources	EPG-Quellen	Sources EPG
+Leverandørens EPG	Provider EPG	Anbieter-EPG	EPG du fournisseur
+Egen EPG	Custom EPG	Eigener EPG	EPG personnalisé
+Kontroller EPG og logoer	Check EPG and logos	EPG und Logos prüfen	Vérifier EPG et logos
+Eksporter .tmb	Export .tmb	.tmb exportieren	Exporter .tmb
+Grupper	Groups	Gruppen	Groupes
+Opprett ny gruppe	Create group	Gruppe erstellen	Créer un groupe
+Søk i grupper	Search groups	Gruppen suchen	Rechercher des groupes
+Dra gruppene for å endre rekkefølgen.	Drag groups to reorder them.	Gruppen zum Sortieren ziehen.	Glissez les groupes pour les réorganiser.
+Alle kanaler	All channels	Alle Sender	Toutes les chaînes
+↑ Flytt øverst	↑ Move to top	↑ Nach oben	↑ Placer en haut
+Rediger gruppe	Edit group	Gruppe bearbeiten	Modifier le groupe
+Søk i kanaler	Search channels	Sender suchen	Rechercher des chaînes
+Velg alle viste	Select all shown	Alle angezeigten auswählen	Tout sélectionner
+Skjul	Hide	Ausblenden	Masquer
+Vis	Show	Anzeigen	Afficher
+Favoritt	Favorite	Favorit	Favori
+Fjern favoritt	Remove favorite	Favorit entfernen	Retirer des favoris
+Kopier til egen gruppe	Copy to custom group	In eigene Gruppe kopieren	Copier vers un groupe personnalisé
+Flytt til egen gruppe	Move to custom group	In eigene Gruppe verschieben	Déplacer vers un groupe personnalisé
+Utfør	Apply	Anwenden	Appliquer
+Sorter A–Å	Sort A–Z	A–Z sortieren	Trier A–Z
+Vis spillelistens logoer	Show playlist logos	Playlist-Logos anzeigen	Afficher les logos de la liste
+EPG ikke kontrollert	EPG not checked	EPG nicht geprüft	EPG non vérifié
+Godkjenn EPG-forslag	Approve EPG suggestions	EPG-Vorschläge bestätigen	Valider les suggestions EPG
+Kanaler	Channels	Sender	Chaînes
+Synlig	Visible	Sichtbar	Visible
+← Forrige	← Previous	← Zurück	← Précédent
+Neste →	Next →	Weiter →	Suivant →
+Avbryt	Cancel	Abbrechen	Annuler
+Lagre	Save	Speichern	Enregistrer
+EPG- og logokontroll	EPG and logo check	EPG- und Logo-Prüfung	Vérification EPG et logos
+Lukk	Close	Schließen	Fermer
+Sammenligner backupen med den valgte XMLTV-kilden. Et navnetreff er ikke en garanti for riktig sending eller logo. Logoene vises side om side. Fyll / reparer logoer kontrollerer valgte kanaler (eller viste kanaler hvis ingen er valgt). Fungerende originallogoer beholdes.	Compare the backup against the selected XMLTV source. A matching name does not guarantee the correct programme or logo. Logos are shown side by side. Fill / repair logos checks selected channels (or displayed channels when none are selected). Working originals are preserved.	Vergleicht die Sicherung mit der gewählten XMLTV-Quelle. Ein passender Name garantiert weder das richtige Programm noch Logo. Logos werden nebeneinander angezeigt. „Logos ergänzen/reparieren“ prüft ausgewählte oder angezeigte Sender. Funktionierende Originale bleiben erhalten.	Compare la sauvegarde à la source XMLTV choisie. Un nom correspondant ne garantit pas le bon programme ni le bon logo. Les logos s’affichent côte à côte. Compléter/réparer vérifie les chaînes sélectionnées ou affichées. Les originaux fonctionnels sont conservés.
+Bare mulige problemer	Possible problems only	Nur mögliche Probleme	Problèmes possibles uniquement
+Bare forslag fra navn	Name suggestions only	Nur Namensvorschläge	Suggestions par nom uniquement
+Velg viste treff	Select displayed matches	Angezeigte Treffer auswählen	Sélectionner les résultats affichés
+Velg alle godkjennbare forslag	Select all eligible suggestions	Alle zulässigen Vorschläge auswählen	Sélectionner toutes les suggestions admissibles
+Godkjenn valgte EPG-forslag	Approve selected EPG suggestions	Ausgewählte EPG-Vorschläge bestätigen	Valider les suggestions EPG sélectionnées
+Fyll / reparer logoer	Fill / repair logos	Logos ergänzen / reparieren	Compléter / réparer les logos
+Kanal / EPG-ID	Channel / EPG ID	Sender / EPG-ID	Chaîne / ID EPG
+Backup-logo	Backup logo	Sicherungslogo	Logo de sauvegarde
+EPG-logo	EPG logo	EPG-Logo	Logo EPG
+Kontroll	Check	Prüfung	Vérification
+Nå / neste	Now / next	Jetzt / danach	Maintenant / ensuite
+Egen EPG (XMLTV)	Custom EPG (XMLTV)	Eigener EPG (XMLTV)	EPG personnalisé (XMLTV)
+Velg en lokal XMLTV-fil (.xml eller .xml.gz), eller hent en URL du stoler på. Kilden lagres på denne datamaskinen.	Choose a local XMLTV file (.xml or .xml.gz), or fetch a trusted URL. The source is stored on this computer.	Wählen Sie eine lokale XMLTV-Datei (.xml oder .xml.gz) oder eine vertrauenswürdige URL. Die Quelle wird lokal gespeichert.	Choisissez un fichier XMLTV local (.xml ou .xml.gz) ou une URL de confiance. La source est enregistrée sur cet ordinateur.
+XMLTV-fil	XMLTV file	XMLTV-Datei	Fichier XMLTV
+Les fil	Read file	Datei lesen	Lire le fichier
+eller EPG-URL	or EPG URL	oder EPG-URL	ou URL EPG
+Hent URL	Fetch URL	URL abrufen	Charger l’URL
+Velg EPG-kilden som følger med spillelisten. Adressen hentes fra backupen uten at du må kopiere den.	Select the EPG source included with the playlist. Its address is read from the backup automatically.	Wählen Sie die EPG-Quelle der Playlist. Die Adresse wird automatisch aus der Sicherung gelesen.	Choisissez la source EPG de la liste. Son adresse est lue automatiquement dans la sauvegarde.
+Kilde	Source	Quelle	Source
+Hent og kontroller	Fetch and check	Abrufen und prüfen	Charger et vérifier
+Feil	Error	Fehler	Erreur
+Logget ut. Ulagrede endringer er slettet.	Signed out. Unsaved changes discarded.	Abgemeldet. Ungespeicherte Änderungen verworfen.	Déconnecté. Modifications non enregistrées annulées.
+Velg en .tmb-fil.	Select a .tmb file.	Wählen Sie eine .tmb-Datei.	Sélectionnez un fichier .tmb.
+Åpner og kontrollerer backup …	Opening and checking backup …	Sicherung wird geöffnet und geprüft …	Ouverture et vérification …
+Backup åpnet. Originalfilen er urørt.	Backup opened. Original file unchanged.	Sicherung geöffnet. Originaldatei unverändert.	Sauvegarde ouverte. Fichier original intact.
+Bytte backup? Eksporter endringene først.	Switch backup? Export changes first.	Sicherung wechseln? Änderungen zuerst exportieren.	Changer de sauvegarde ? Exportez d’abord les modifications.
+Lagrer gjeldende backup med alle endringer …	Saving backup with all changes …	Sicherung mit allen Änderungen wird gespeichert …	Enregistrement de la sauvegarde modifiée …
+Kunne ikke eksportere backupen.	Could not export backup.	Sicherung konnte nicht exportiert werden.	Échec de l’exportation.
+Eksport mangler filnavn.	Export filename missing.	Exportdateiname fehlt.	Nom du fichier exporté manquant.
+Backup eksportert:	Backup exported:	Sicherung exportiert:	Sauvegarde exportée :
+(og lagret lokalt som Latest.tmb).	(and saved locally as Latest.tmb).	(und lokal als Latest.tmb gespeichert).	(et enregistrée localement sous Latest.tmb).
+kanaler ·	channels ·	Sender ·	chaînes ·
+valgt	selected	ausgewählt	sélectionnées
+Rediger	Edit	Bearbeiten	Modifier
+Godkjent EPG	Approved EPG	Bestätigter EPG	EPG validé
+Program nå	Programme now	Aktuelles Programm	Programme en cours
+Ingen program nå	No current programme	Kein aktuelles Programm	Aucun programme en cours
+Ikke kontrollert	Not checked	Nicht geprüft	Non vérifié
+Ja	Yes	Ja	Oui
+Nei	No	Nein	Non
+av	of	von	sur
+Ingen kanaler	No channels	Keine Sender	Aucune chaîne
+Endringen ligger i arbeidskopien, men automatisk backup feilet. Prøv Eksporter .tmb før du avslutter.	The working copy contains the change, but autosave failed. Export .tmb before exiting.	Die Änderung befindet sich in der Arbeitskopie, aber das automatische Speichern ist fehlgeschlagen. Exportieren Sie .tmb vor dem Beenden.	La modification est dans la copie de travail, mais l’enregistrement automatique a échoué. Exportez le .tmb avant de quitter.
+Automatisk lagring feilet.	Autosave failed.	Automatisches Speichern fehlgeschlagen.	Échec de l’enregistrement automatique.
+Endring lagret automatisk i Latest.tmb.	Change saved automatically to Latest.tmb.	Änderung automatisch in Latest.tmb gespeichert.	Modification enregistrée dans Latest.tmb.
+Ny gruppe	New group	Neue Gruppe	Nouveau groupe
+Gruppenavn	Group name	Gruppenname	Nom du groupe
+Gruppen ble opprettet, men kunne ikke finnes i listen.	Group created but not found in the list.	Gruppe erstellt, aber nicht in der Liste gefunden.	Groupe créé mais introuvable dans la liste.
+Ny gruppe plassert øverst.	New group placed at the top.	Neue Gruppe oben platziert.	Nouveau groupe placé en haut.
+Gruppen er flyttet øverst.	Group moved to the top.	Gruppe nach oben verschoben.	Groupe déplacé en haut.
+Rediger kanal	Edit channel	Sender bearbeiten	Modifier la chaîne
+Kanalnavn	Channel name	Sendername	Nom de la chaîne
+Manuell EPG-ID (original:	Manual EPG ID (original:	Manuelle EPG-ID (Original:	ID EPG manuel (original :
+EPG-kilde	EPG source	EPG-Quelle	Source EPG
+Automatisk	Automatic	Automatisch	Automatique
+Ingen EPG-kilder i backupen.	No EPG sources in the backup.	Keine EPG-Quellen in der Sicherung.	Aucune source EPG dans la sauvegarde.
+Velg EPG-kilde	Select EPG source	EPG-Quelle auswählen	Choisir la source EPG
+Rediger EPG-kilde	Edit EPG source	EPG-Quelle bearbeiten	Modifier la source EPG
+Navn	Name	Name	Nom
+ID + navn samsvarer	ID + name match	ID + Name stimmen überein	ID + nom correspondent
+Forslag fra navn	Name suggestion	Namensvorschlag	Suggestion par nom
+ID funnet, navn avviker	ID found, name differs	ID gefunden, Name weicht ab	ID trouvé, nom différent
+Flere mulige treff	Multiple possible matches	Mehrere mögliche Treffer	Plusieurs correspondances possibles
+Ingen treff i XMLTV	No XMLTV match	Kein XMLTV-Treffer	Aucune correspondance XMLTV
+Lik logo-URL	Same logo URL	Gleiche Logo-URL	Même URL de logo
+Ulik logo-URL	Different logo URL	Andere Logo-URL	URL de logo différente
+Ingen EPG-logo å sammenligne med	No EPG logo to compare	Kein EPG-Logo zum Vergleich	Aucun logo EPG à comparer
+Backup-logo mangler	Backup logo missing	Sicherungslogo fehlt	Logo de sauvegarde manquant
+Ugyldig URL	Invalid URL	Ungültige URL	URL non valide
+Mangler	Missing	Fehlt	Manquant
+Kanallogo	Channel logo	Senderlogo	Logo de chaîne
+Venter …	Waiting …	Warten …	En attente …
+Lastet	Loaded	Geladen	Chargé
+Kan ikke lastes	Cannot load	Kann nicht geladen werden	Chargement impossible
+Ikke godkjennbar: mangler program eller har manuell kobling	Not eligible: no programme or manual mapping	Nicht zulässig: kein Programm oder manuelle Zuordnung	Non admissible : programme absent ou association manuelle
+Logo fra samme tjeneste:	Logo from same service:	Logo desselben Dienstes :	Logo du même service :
+Logo: flere treff – samme logo	Logo: multiple matches – same logo	Logo: mehrere Treffer – gleiches Logo	Logo : plusieurs résultats – même logo
+Logo: eksakt navnetreff	Logo: exact name match	Logo: exakter Namensabgleich	Logo : nom identique
+Program nå funnet	Current programme found	Aktuelles Programm gefunden	Programme en cours trouvé
+Ingen programinfo nå	No current programme info	Keine aktuellen Programminfos	Aucune information en cours
+Nå:	Now:	Jetzt:	Maintenant :
+Neste:	Next:	Danach:	Suivant :
+Ingen treff	No matches	Keine Treffer	Aucun résultat
+Leser valgt XMLTV-kilde …	Reading selected XMLTV source …	Ausgewählte XMLTV-Quelle wird gelesen …	Lecture de la source XMLTV …
+ID/navnetreff ·	ID/name matches ·	ID-/Namenstreffer ·	correspondances ID/nom ·
+EPG lest	EPG loaded	EPG geladen	EPG chargé
+Ingen endringer gjort. XMLTV-kilden er kun kontrollgrunnlaget; aktiv kilde i TiviMate kan være en annen.	No changes made. The XMLTV source is for comparison; TiviMate may use a different source.	Keine Änderungen. Die XMLTV-Quelle dient zum Vergleich; TiviMate kann eine andere Quelle verwenden.	Aucune modification. La source XMLTV sert à la comparaison ; TiviMate peut utiliser une autre source.
+Kontroll ferdig.	Check complete.	Prüfung abgeschlossen.	Vérification terminée.
+Velg kanaler uten eksisterende logo.	Select channels without a logo.	Sender ohne Logo auswählen.	Sélectionnez les chaînes sans logo.
+Velg minst ett forslag med program og uten manuell EPG-kobling.	Select at least one suggestion with programme data and no manual EPG mapping.	Mindestens einen Vorschlag mit Programmdaten ohne manuelle EPG-Zuordnung auswählen.	Sélectionnez au moins une suggestion avec programme et sans association EPG manuelle.
+Hent EPG fra en URL før du godkjenner. En lokal XMLTV-fil kan bare brukes til kontroll.	Fetch EPG from a URL before approving. A local XMLTV file can only be used for comparison.	EPG vor der Bestätigung per URL abrufen. Eine lokale XMLTV-Datei dient nur zum Vergleich.	Chargez l’EPG depuis une URL avant de valider. Un fichier XMLTV local sert uniquement à la comparaison.
+Eksisterende logoer beholdes.	Existing logos are preserved.	Vorhandene Logos bleiben erhalten.	Les logos existants sont conservés.
+Kontroller at forslagene faktisk gjelder riktig kanal. Dette er ikke en kontroll av leverandørens EPG; en manuell kobling kan overstyre den automatiske EPG-en.	Verify that suggestions match the correct channel. This is not a provider EPG check; manual mapping may override automatic EPG.	Prüfen Sie, ob die Vorschläge zum Sender passen. Eine manuelle Zuordnung kann den automatischen EPG überschreiben.	Vérifiez que les suggestions correspondent à la chaîne. Une association manuelle peut remplacer l’EPG automatique.
+Oppdater	Update	Aktualisieren	Mettre à jour
+valgte kanaler i arbeidskopien?	selected channels in the working copy?	ausgewählte Sender in der Arbeitskopie?	chaînes sélectionnées dans la copie de travail ?
+Hopper over	Skipping	Überspringe	Ignorer
+øvrige kanaler.	other channels.	weitere Sender.	autres chaînes.
+EPG-kilden registreres automatisk som ekstra EPG-kilde i backupen.	The EPG source will be added to the backup.	Die EPG-Quelle wird zur Sicherung hinzugefügt.	La source EPG sera ajoutée à la sauvegarde.
+kanaler oppdatert. Eksporter backupen og oppdater EPG i TiviMate.	channels updated. Export the backup and refresh EPG in TiviMate.	Sender aktualisiert. Sicherung exportieren und EPG in TiviMate aktualisieren.	chaînes mises à jour. Exportez la sauvegarde et actualisez l’EPG dans TiviMate.
+Ingen kanaler å kontrollere.	No channels to check.	Keine Sender zu prüfen.	Aucune chaîne à vérifier.
+Kontrollerer	Checking	Prüfe	Vérification de
+logoer. Fungerende logoer beholdes …	logos. Working logos are preserved …	Logos. Funktionierende Logos bleiben erhalten …	logos. Les logos fonctionnels sont conservés …
+Kontrollert	Checked	Geprüft	Vérifié
+logoer …	logos …	Logos …	logos …
+Kontrollen ble endret. Ingen logoer ble lagret.	The check changed. No logos were saved.	Die Prüfung wurde geändert. Keine Logos gespeichert.	La vérification a changé. Aucun logo enregistré.
+Ingen logoer kunne repareres. Fungerende originaler, usikre navnetreff og logoer som ikke besto bildesjekken, beholdes.	No logos could be repaired. Working originals, uncertain matches and logos that failed validation are retained.	Keine Logos konnten repariert werden. Funktionierende Originale, unsichere Treffer und nicht validierte Logos bleiben erhalten.	Aucun logo n’a pu être réparé. Les originaux fonctionnels, correspondances incertaines et logos non validés sont conservés.
+Fyll	Fill	Ergänze	Compléter
+manglende logoer og erstatt	missing logos and replace	fehlende Logos und ersetze	logos manquants et remplacer
+logoer som ikke kunne lastes ved to forsøk?	logos that failed to load twice?	Logos, die zweimal nicht geladen werden konnten?	logos dont le chargement a échoué deux fois ?
+øvrige kanaler beholdes. Alle nye logoer er lastet og kontrollert i nettleseren.	other channels are preserved. All new logos were loaded and checked in the browser.	weitere Sender bleiben unverändert. Alle neuen Logos wurden im Browser geprüft.	autres chaînes sont conservées. Tous les nouveaux logos ont été vérifiés dans le navigateur.
+bruker felles logo fra samme sportstjeneste, uten å endre EPG.	use a shared logo from the same sport service, without changing EPG.	verwenden ein gemeinsames Logo desselben Sportdienstes, ohne EPG zu ändern.	utilisent un logo commun du même service sportif, sans modifier l’EPG.
+Avbrutt. Ingen logoer endret.	Cancelled. No logos changed.	Abgebrochen. Keine Logos geändert.	Annulé. Aucun logo modifié.
+Originalene ble lastet. Ingen logoer endret.	Original logos loaded. No changes.	Originallogos geladen. Keine Änderungen.	Les logos originaux sont chargés. Aucun changement.
+logoer oppdatert. Fungerende originallogoer er beholdt. Eksporter backupen.	logos updated. Working originals preserved. Export the backup.	Logos aktualisiert. Funktionierende Originale erhalten. Sicherung exportieren.	logos mis à jour. Originaux fonctionnels conservés. Exportez la sauvegarde.
+Egen EPG-URL	Custom EPG URL	Eigene EPG-URL	URL EPG personnalisée
+Egen EPG kunne ikke gjenopprettes. Åpne Egen EPG for å prøve igjen.	Custom EPG could not be restored. Open Custom EPG to retry.	Eigener EPG konnte nicht wiederhergestellt werden. Erneut öffnen und versuchen.	Impossible de restaurer l’EPG personnalisé. Ouvrez-le pour réessayer.
+Velg leverandørens kilde.	Select the provider source.	Anbieterquelle auswählen.	Choisissez la source du fournisseur.
+Ingen EPG-kilde er lagret i denne backupen.	No EPG source stored in this backup.	Keine EPG-Quelle in dieser Sicherung gespeichert.	Aucune source EPG enregistrée dans cette sauvegarde.
+Egen XMLTV-fil	Custom XMLTV file	Eigene XMLTV-Datei	Fichier XMLTV personnalisé
+Henter programguide. Store EPG-filer kan ta flere minutter …	Fetching programme guide. Large EPG files may take several minutes …	Programmdaten werden geladen. Große EPG-Dateien können mehrere Minuten dauern …	Chargement du guide. Les gros fichiers EPG peuvent prendre plusieurs minutes …
+Henter EPG …	Fetching EPG …	EPG wird geladen …	Chargement EPG …
+Velg XMLTV-fil.	Choose an XMLTV file.	XMLTV-Datei auswählen.	Choisissez un fichier XMLTV.
+Skriv inn URL.	Enter a URL.	URL eingeben.	Saisissez une URL.
+EPG-hentingen ble avbrutt.	EPG fetch interrupted.	EPG-Abruf abgebrochen.	Chargement EPG interrompu.
+EPG-kilden er klar.	EPG source ready.	EPG-Quelle bereit.	Source EPG prête.
+Egen EPG gjenopprettet automatisk.	Custom EPG restored automatically.	Eigener EPG automatisch wiederhergestellt.	EPG personnalisé restauré automatiquement.
+Mistet kontakten med den lokale editoren. Prøv igjen.	Lost connection to the local editor. Try again.	Verbindung zum lokalen Editor verloren. Erneut versuchen.	Connexion à l’éditeur local perdue. Réessayez.
+Avslutte editoren? Eksporter endringene først.	Exit editor? Export changes first.	Editor beenden? Änderungen zuerst exportieren.	Quitter l’éditeur ? Exportez d’abord les modifications.
+Editoren er avsluttet. Du kan lukke dette nettleservinduet.	Editor closed. You can close this browser window.	Editor beendet. Sie können das Browserfenster schließen.	Éditeur fermé. Vous pouvez fermer cette fenêtre.
+Støtt utviklingen	Support development	Entwicklung unterstützen	Soutenir le développement
+Frivillig donasjon	Voluntary donation	Freiwillige Spende	Don volontaire
+Programmet er gratis. Donasjon er helt frivillig.	The app is free. Donations are entirely optional.	Die App ist kostenlos. Spenden sind freiwillig.	L’application est gratuite. Les dons sont facultatifs.
+Donasjonslenken er ikke konfigurert ennå.	The donation link is not configured yet.	Der Spendenlink ist noch nicht eingerichtet.	Le lien de don n’est pas encore configuré.
+Bytte språk? Dette laster siden på nytt.	Change language? This reloads the page.	Sprache wechseln? Die Seite wird neu geladen.	Changer de langue ? La page sera rechargée.
+Kun eldre backupformat (testet med 5.3.3) støttes. 6.0 støttes ikke.	Only the older backup format (tested with 5.3.3) is supported. 6.0 is not supported.	Nur das ältere Sicherungsformat (getestet mit 5.3.3) wird unterstützt. 6.0 wird nicht unterstützt.	Seul l’ancien format (testé avec 5.3.3) est pris en charge. La version 6.0 ne l’est pas.
+Ugyldig eller ikke støttet backup.	Invalid or unsupported backup.	Ungültige oder nicht unterstützte Sicherung.	Sauvegarde invalide ou non prise en charge.
+Feil passord.	Incorrect password.	Falsches Passwort.	Mot de passe incorrect.
+Logg inn først.	Sign in first.	Zuerst anmelden.	Connectez-vous d’abord.
+Importer en backup først.	Import a backup first.	Zuerst eine Sicherung importieren.	Importez d’abord une sauvegarde.
+Hent EPG først.	Fetch EPG first.	Zuerst EPG laden.	Chargez d’abord l’EPG.
+Velg en lokal XMLTV-fil eller EPG-URL først.	Choose a local XMLTV file or EPG URL first.	Zuerst XMLTV-Datei oder EPG-URL auswählen.	Choisissez d’abord un fichier XMLTV ou une URL EPG.
+Handlingen kunne ikke fullføres. Ingen endring ble lagret.	Action failed. No changes were saved.	Aktion fehlgeschlagen. Keine Änderungen gespeichert.	L’action a échoué. Aucune modification enregistrée.
+Kunne ikke lese eller eksportere backupen.	Could not read or export the backup.	Sicherung konnte nicht gelesen oder exportiert werden.	Impossible de lire ou exporter la sauvegarde.
+Velg kanaler først.	Select channels first.	Zuerst Sender auswählen.	Sélectionnez d’abord des chaînes.
+Ugyldig spilleliste.	Invalid playlist.	Ungültige Playlist.	Liste de lecture invalide.
+Gruppen må ha navn.	A group name is required.	Gruppenname erforderlich.	Le nom du groupe est requis.
+Ukjent gruppe.	Unknown group.	Unbekannte Gruppe.	Groupe inconnu.
+Ukjent kanal.	Unknown channel.	Unbekannter Sender.	Chaîne inconnue.
+Ukjent EPG-kilde.	Unknown EPG source.	Unbekannte EPG-Quelle.	Source EPG inconnue.
+Målgruppen må være en egen gruppe i samme spilleliste.	Target must be a custom group in the same playlist.	Ziel muss eine eigene Gruppe in derselben Playlist sein.	La destination doit être un groupe personnalisé de la même liste.
+Vis hele gruppen før sortering.	Show the complete group before sorting.	Vor dem Sortieren die ganze Gruppe anzeigen.	Affichez tout le groupe avant le tri.
+Gruppelisten har endret seg.	The group list has changed.	Gruppenliste wurde geändert.	La liste des groupes a changé.
+EPG-kilden er ikke registrert i backupen.	EPG source is not registered in the backup.	EPG-Quelle ist nicht in der Sicherung registriert.	La source EPG n’est pas enregistrée dans la sauvegarde.
+Bruk en EPG-URL, ikke en lokal XMLTV-fil.	Use an EPG URL, not a local XMLTV file.	EPG-URL statt lokaler XMLTV-Datei verwenden.	Utilisez une URL EPG, pas un fichier XMLTV local.
+Bruk en gyldig HTTP(S)-adresse til EPG-kilden.	Use a valid HTTP(S) address for the EPG source.	Gültige HTTP(S)-Adresse verwenden.	Utilisez une adresse HTTP(S) valide.
+Denne EPG-kilden tilhører en annen spilleliste. Ingen endring ble gjort.	This EPG source belongs to another playlist. No changes made.	Diese EPG-Quelle gehört zu einer anderen Playlist. Keine Änderungen.	Cette source EPG appartient à une autre liste. Aucun changement.
+Ukjent kontrollhandling.	Unknown check action.	Unbekannte Prüfaktion.	Action de vérification inconnue.
+Forslagene har endret seg, mangler program eller har en manuell EPG-kobling. Kontroller på nytt.	Suggestions changed, have no programme, or use manual EPG mapping. Check again.	Vorschläge geändert, ohne Programm oder manuell zugeordnet. Erneut prüfen.	Suggestions modifiées, sans programme ou avec association manuelle. Vérifiez à nouveau.
+Bare kanaler uten eksisterende logo kan fylles. Kontroller på nytt.	Only channels without existing logos can be filled. Check again.	Nur Sender ohne Logo können ergänzt werden. Erneut prüfen.	Seules les chaînes sans logo peuvent être complétées. Vérifiez à nouveau.
+Logokontrollen er endret, eller en logo er ikke bekreftet som manglende/defekt. Kontroller på nytt.	Logo check changed or a logo was not confirmed missing/broken. Check again.	Logo-Prüfung geändert oder Logo nicht als fehlend/defekt bestätigt. Erneut prüfen.	Vérification modifiée ou logo manquant/défectueux non confirmé. Vérifiez à nouveau.
+Ingen sikre navnetreff å oppdatere.	No reliable name matches to update.	Keine sicheren Namenstreffer.	Aucune correspondance de nom fiable.
+XMLTV-fil gir kontroll og logoer, men EPG-koblinger krever en registrert EPG-URL.	XMLTV files provide checks and logos; EPG mapping requires a registered URL.	XMLTV-Dateien erlauben Prüfung und Logos; EPG-Zuordnung benötigt eine registrierte URL.	Un fichier XMLTV permet la vérification et les logos ; les associations EPG exigent une URL enregistrée.
+Ukjent handling.	Unknown action.	Unbekannte Aktion.	Action inconnue.
+En EPG-kilde lastes allerede.	An EPG source is already loading.	Eine EPG-Quelle wird bereits geladen.	Une source EPG est déjà en cours de chargement.
+Skriv en gyldig HTTP(S)-URL.	Enter a valid HTTP(S) URL.	Gültige HTTP(S)-URL eingeben.	Saisissez une URL HTTP(S) valide.
+EPG-filen er for stor (maks 350 MB).	EPG file is too large (max 350 MB).	EPG-Datei zu groß (max. 350 MB).	Fichier EPG trop volumineux (350 Mo max).
+Velg XMLTV-fil under 350 MB.	Choose an XMLTV file under 350 MB.	XMLTV-Datei unter 350 MB auswählen.	Choisissez un fichier XMLTV de moins de 350 Mo.
+Filen er ikke XMLTV.	File is not XMLTV.	Datei ist keine XMLTV-Datei.	Le fichier n’est pas XMLTV.
+Ufullstendig filoverføring.	Incomplete file transfer.	Unvollständige Dateiübertragung.	Transfert de fichier incomplet.
+Ugyldig filstørrelse.	Invalid file size.	Ungültige Dateigröße.	Taille de fichier invalide.
+Ugyldig EPG-kilde.	Invalid EPG source.	Ungültige EPG-Quelle.	Source EPG invalide.
+Hent EPG for denne spillelisten først.	Fetch EPG for this playlist first.	Zuerst EPG für diese Playlist laden.	Chargez d’abord l’EPG de cette liste.
+Hent leverandørens EPG for denne spillelisten først.	Fetch provider EPG for this playlist first.	Zuerst Anbieter-EPG für diese Playlist laden.	Chargez d’abord l’EPG du fournisseur pour cette liste.
+Kun lokal tilgang.	Local access only.	Nur lokaler Zugriff.	Accès local uniquement.
+Ikke funnet.	Not found.	Nicht gefunden.	Introuvable.
+Backupen er for stor.	Backup is too large.	Sicherung zu groß.	Sauvegarde trop volumineuse.
+Databasen er skadet.	Database is corrupted.	Datenbank beschädigt.	Base de données corrompue.
+Ukjent databasestruktur.	Unknown database structure.	Unbekannte Datenbankstruktur.	Structure de base de données inconnue.
+Databasekontroll mislyktes.	Database check failed.	Datenbankprüfung fehlgeschlagen.	Échec de la vérification de la base.
+EPG-serveren svarte ikke innen tidsfristen. Prøv igjen.	EPG server timed out. Try again.	EPG-Server antwortete nicht rechtzeitig. Erneut versuchen.	Le serveur EPG n’a pas répondu à temps. Réessayez.
+Kunne ikke koble til EPG-serveren. Kontroller nettverk, DNS og om serveren er tilgjengelig.	Could not connect to EPG server. Check network, DNS and availability.	Verbindung zum EPG-Server fehlgeschlagen. Netzwerk, DNS und Verfügbarkeit prüfen.	Connexion au serveur EPG impossible. Vérifiez le réseau, le DNS et la disponibilité.
+Kunne ikke lese XMLTV-filen. Serveren kan ha sendt en feilside eller avbrutt overføringen.	Could not read XMLTV file. Server may have sent an error page or interrupted transfer.	XMLTV-Datei konnte nicht gelesen werden. Server hat möglicherweise eine Fehlerseite gesendet oder die Übertragung unterbrochen.	Impossible de lire XMLTV. Le serveur a peut-être envoyé une erreur ou interrompu le transfert.
+Ugyldig XMLTV eller fil over 350 MB.	Invalid XMLTV or file over 350 MB.	Ungültige XMLTV-Datei oder über 350 MB.	XMLTV invalide ou fichier de plus de 350 Mo.
+Kunne ikke hente programguiden.	Could not fetch programme guide.	Programmführer konnte nicht geladen werden.	Impossible de charger le guide.
