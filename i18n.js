@@ -1160,7 +1160,17 @@ const translations={
   "fr": "Impossible de charger le guide."
  }
 };
-const lang=(()=>{try{const saved=localStorage.getItem('editorLanguage');if(['no','en','de','fr'].includes(saved))return saved;}catch{}const b=navigator.language.slice(0,2);return ['no','nb','nn'].includes(b)?'no':['de','fr'].includes(b)?b:'en';})();
+const supportedLanguages=['no','en','de','fr'];
+const lang=(()=>{
+  const requested=new URLSearchParams(location.search).get('lang');
+  if(supportedLanguages.includes(requested))return requested;
+  try{
+    const saved=localStorage.getItem('editorLanguage');
+    if(supportedLanguages.includes(saved))return saved;
+  }catch{}
+  const b=navigator.language.slice(0,2).toLowerCase();
+  return ['no','nb','nn'].includes(b)?'no':['de','fr'].includes(b)?b:'en';
+})();
 const locale={no:'nb-NO',en:'en-GB',de:'de-DE',fr:'fr-FR'}[lang];
 function t(s){if(typeof s!=='string'||lang==='no')return s;const key=s.trim();const value=translations[key]?.[lang];if(value)return s.replace(key,value);const http=s.match(/^EPG-serveren svarte HTTP (\d+)\. Kontroller abonnement og tilkobling\.$/);if(http)return {en:'EPG server returned HTTP '+http[1]+'. Check subscription and connection.',de:'EPG-Server meldet HTTP '+http[1]+'. Abonnement und Verbindung prüfen.',fr:'Serveur EPG : HTTP '+http[1]+'. Vérifiez l’abonnement et la connexion.'}[lang];return s;}
 document.documentElement.lang=lang;
@@ -1168,7 +1178,22 @@ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
 while(walker.nextNode()){const n=walker.currentNode;if(!['SCRIPT','STYLE'].includes(n.parentElement.tagName))n.nodeValue=t(n.nodeValue);}
 for(const e of document.querySelectorAll('[placeholder],[title]'))for(const a of ['placeholder','title'])if(e.hasAttribute(a))e.setAttribute(a,t(e.getAttribute(a)));
 const languageSelect=document.getElementById('language');languageSelect.value=lang;
-languageSelect.onchange=()=>{if(!confirm(t('Bytte språk? Dette laster siden på nytt.'))){languageSelect.value=lang;return;}localStorage.setItem('editorLanguage',languageSelect.value);location.reload();};
+languageSelect.onchange=()=>{
+  if(!confirm(t('Bytte språk? Dette laster siden på nytt.'))){
+    languageSelect.value=lang;
+    return;
+  }
+  const url=new URL(location.href);
+  try{
+    localStorage.setItem('editorLanguage',languageSelect.value);
+    url.searchParams.delete('lang');
+  }catch{
+    // Keep the selection across reloads when browser storage is blocked.
+    url.searchParams.set('lang',languageSelect.value);
+  }
+  if(url.href===location.href)location.reload();
+  else location.replace(url.href);
+};
 // Author-provided donation page.
 const DONATION_URL='https://paypal.me/godtfred';
 document.getElementById('donateBtn').onclick=()=>{if(DONATION_URL){const u=new URL(DONATION_URL);if(u.protocol==='https:'){const a=document.getElementById('donateLink');a.href=u.href;a.hidden=false;document.getElementById('donateMissing').hidden=true;}}document.getElementById('donateDialog').showModal();};

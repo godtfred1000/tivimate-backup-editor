@@ -14,11 +14,18 @@ jobs:
           python-version: '3.13'
       - run: python -m pip install -r requirements.txt pyinstaller
       - run: python desktop.py --self-test self-test.txt
-      - run: node --test test_logo_checks.js
+      - run: node --test test_logo_checks.js test_i18n.js
+      - shell: python
+        run: |
+          import pathlib, subprocess, sys
+          for test in sorted(pathlib.Path(".").glob("test*.py")):
+              subprocess.run([sys.executable, str(test)], check=True)
       - if: runner.os == 'macOS'
         run: |
           python -m PyInstaller --noconfirm --clean --windowed --name "TiviMate Backup Editor Public" --osx-bundle-identifier no.hansenitsupport.tivimatebackupeditor.public --add-data "index.html:." --add-data "app.js:." --add-data "i18n.js:." --add-data "LICENSE:." --add-data "style.css:." desktop.py
           "dist/TiviMate Backup Editor Public.app/Contents/MacOS/TiviMate Backup Editor Public" --self-test frozen-test.txt
+          grep -q "^PASS:" frozen-test.txt
+          test "$(uname -m)" = arm64
           hdiutil create -volname "TiviMate Backup Editor Public" -srcfolder "dist/TiviMate Backup Editor Public.app" -format UDZO TiviMate-Backup-Editor-Mac.dmg
       - if: runner.os == 'Windows'
         run: |

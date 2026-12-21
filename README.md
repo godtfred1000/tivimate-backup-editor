@@ -1,15 +1,15 @@
-# TiviMate Backup Editor 2.0 — Public
+# TiviMate Backup Editor 2.0.1 — Public
 Independent offline desktop utility by Hansen IT Support. Not affiliated with TiviMate.
 
 **English · Norsk · Deutsch · Français** — choose your language in the top bar. The interface defaults to your browser language. Channel names and programme titles remain in the source language.
 
 ## Download / Last ned / Herunterladen / Télécharger
 
-### [⬇ macOS — Download DMG (Apple Silicon / M-series)](https://github.com/godtfred1000/tivimate-backup-editor/releases/download/v2.0.0/TiviMate-Backup-Editor-Mac-arm64-v2.0.dmg)
+### [⬇ macOS — Download DMG (Apple Silicon / M-series)](https://github.com/godtfred1000/tivimate-backup-editor/releases/download/v2.0.1/TiviMate-Backup-Editor-Mac-arm64-v2.0.1.dmg)
 
-### [⬇ Windows — Download EXE (64-bit)](https://github.com/godtfred1000/tivimate-backup-editor/releases/download/v2.0.0/TiviMate-Backup-Editor-Windows-x64-v2.0-Tested.exe)
+### [⬇ Windows — Download EXE (64-bit)](https://github.com/godtfred1000/tivimate-backup-editor/releases/download/v2.0.1/TiviMate-Backup-Editor-Windows-x64-v2.0.1.exe)
 
-[Release v2.0.0 — files and release notes](https://github.com/godtfred1000/tivimate-backup-editor/releases/tag/v2.0.0)
+[Release v2.0.1 — files and release notes](https://github.com/godtfred1000/tivimate-backup-editor/releases/tag/v2.0.1)
 
 Pre-release · unsigned/not notarized · Mac Intel not included.
 
