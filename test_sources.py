@@ -71,3 +71,65 @@ https://example.invalid/live/2.ts
         assert result[0]['logo'].endswith('logo.png')
         provider.shutdown()
     print('PASS M3U Plus URL, gzip, UTF-16, CP1252, extended metadata')
+
+class CompressedDemo(Demo):
+    def do_GET(self):
+        if not self.path.startswith('/portal.php?'):
+            return self.send_error(404)
+        if 'action=get_genres' in self.path:
+            import gzip
+            self.send_response(200)
+            self.end_headers()
+            self.wfile.write(gzip.compress(b'{"js":{"data":[{"id":"1","title":"Sport"}]}}'))
+            return
+        super().do_GET()
+
+if __name__=='__main__':
+    with start(CompressedDemo) as provider:
+        base='http://127.0.0.1:'+str(provider.server_port)
+        args=dict(server=base+'/c',mac='02:00:00:00:00:01',allowHttp=True)
+        assert src.stalker(args)[0]['group']=='Sport'
+        try:
+            src.stalker(dict(args,server=base+'/missing.php'))
+        except src.PortalError as exc:
+            assert str(exc)=='handshake · HTTP 404'
+        else:
+            raise AssertionError
+        provider.shutdown()
+
+class SessionDemo(Demo):
+    def do_GET(self):
+        if 'action=handshake' in self.path:
+            self.send_response(200)
+            self.send_header('Set-Cookie','sid=test; Path=/; HttpOnly')
+            self.end_headers()
+            self.wfile.write(b'{"js":{"token":"demo"}}')
+        elif 'sid=test' not in self.headers.get('Cookie',''):
+            self.send_error(403)
+        elif 'action=get_profile' in self.path:
+            query=parse_qs(urlsplit(self.path).query)
+            if query.get('client_type')!=['PC'] or 'Backup Editor' not in query.get('ver',[''])[0]:
+                return self.send_error(400)
+            self.send_response(200)
+            self.end_headers()
+            self.wfile.write(b'{"js":{"status":1}}' if self.path.startswith('/deny.php') else b'{"js":{"status":0,"error":"0"}}')
+        else:
+            super().do_GET()
+
+if __name__=='__main__':
+    with start(SessionDemo) as provider:
+        base='http://127.0.0.1:'+str(provider.server_port)
+        assert len(src.stalker(dict(args,server=base+'/c')))==2
+        try:
+            src.stalker(dict(args,server=base+'/deny.php'))
+        except src.PortalError as exc:
+            assert str(exc)=='get_profile · STATUS 1 · UNSPECIFIED'
+        else:
+            raise AssertionError
+        provider.shutdown()
+
+if __name__=='__main__':
+    assert src.profile_hint({'auth_second_step':1})=='SECOND_STEP'
+    assert src.profile_hint({'msg':'Invalid device ID: confidential'})=='DEVICE'
+    assert src.profile_hint({'message':'private account details'})=='UNSPECIFIED'
+    print('PASS profile diagnostics')

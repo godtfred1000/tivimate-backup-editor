@@ -1,15 +1,13 @@
 <!doctype html><html lang="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TiviMate Backup Editor</title><link rel="stylesheet" href="/style.css"></head><body>
-<header><div class="brand"><span class="mark">▶</span><div><h1>TiviMate Backup Editor</h1><small>Mac / Windows · TiviMate 5.3.3 · v2.0.3 Test</small></div></div><div class="top"><select id="language" aria-label="Language"><option value="no">Norsk</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option></select><button id="donateBtn">Støtt utviklingen</button><span id="status">Ikke innlogget</span><button id="logout" hidden>Logg ut</button><button id="quitBtn">Avslutt editoren</button></div></header>
+<header><div class="brand"><span class="mark">▶</span><div><h1>TiviMate Backup Editor</h1><small>Mac / Windows · TiviMate 5.3.3 · v2.0.3 Public</small></div></div><div class="top"><select id="language" aria-label="Language"><option value="no">Norsk</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option></select><button id="donateBtn">Støtt utviklingen</button><span id="status">Ikke innlogget</span><button id="logout" hidden>Logg ut</button><button id="quitBtn">Avslutt editoren</button></div></header>
 <main>
 <section id="login" class="panel center"><h2>Åpne editoren</h2><p>Backupen behandles lokalt på denne datamaskinen.</p><form id="loginForm"><label>Passord<input type="password" id="password" required autocomplete="current-password"></label><button class="primary">Logg inn</button></form></section>
-<section id="importPanel" class="panel center" hidden><h2>Velg importkilde</h2><div class="sources"><button id="xtOpen">Xtream API</button><button id="m3Open">M3U / M3U Plus / M3U8</button><button id="stOpen">Stalker Portal</button></div><h3>TiviMate Backup</h3><p>Velg en .tmb-fil opprettet i 5.3.3. Originalen blir ikke endret.</p><input type="file" id="file" accept=".tmb"><button id="importBtn" class="primary">Importer backup</button></section>
+<section id="importPanel" class="panel center" hidden><h2>Velg importkilde</h2><div class="sources"><button id="xtOpen">Xtream API</button><button id="m3Open">M3U / M3U Plus / M3U8</button></div><h3>TiviMate Backup</h3><p>Velg en .tmb-fil opprettet i 5.3.3. Originalen blir ikke endret.</p><input type="file" id="file" accept=".tmb"><button id="importBtn" class="primary">Importer backup</button></section>
 <dialog id="xt">
 <div class="dialogActions"><h2>Xtream API · Direkte-TV</h2><button id="xtClose">Lukk</button></div>
 <form id="xtLogin" autocomplete="off">
 <div id="m3Options" hidden><label>M3U / M3U Plus / M3U8<input type="file" id="m3File" accept=".m3u,.m3u8,.m3u_plus,.m3uplus,.gz,.txt"></label><p>Velg en lokal fil eller skriv inn en nettadresse.</p></div>
 <label>Serveradresse<input id="xtServer" required type="url" placeholder="https://example.org:8443"></label>
-<div id="stOptions" hidden><label>Registrert MAC-adresse<input id="stMac" placeholder="00:00:00:00:00:00"></label>
-<p>Bruk bare en registrert enhet. Fyll ut brukernavn og passord hvis portalen krever det.</p></div>
 <div id="xtAuth"><label>Brukernavn<input id="xtUser" required></label>
 <label>Passord<input id="xtPass" type="password" required autocomplete="new-password"></label></div>
 <button class="primary">Hent kanaler</button>
@@ -18,7 +16,7 @@
 <div hidden id="xtEditor">
 <p>Endringer lagres ved eksport. M3U-filen kan inneholde innloggingen din. Ikke del den.</p>
 <div class="xtBar"><select id="xtFilter"></select><input type="search" id="xtSearch" placeholder="Søk etter kanal"><button id="xtRename">Endre gruppenavn</button></div>
-<div class="xtBar"><button id="xtAll">Ta med treff</button><button id="xtNone">Utelat treff</button><span id="xtCount"></span></div>
+<div class="xtBar"><button id="xtAll">Ta med treff</button><button id="xtNone">Utelat treff</button><button type="button" id="xtExcludeVod" hidden>Utelat film- og serielenker</button><span id="xtCount"></span></div>
 <small>Merkede favoritter får også en egen gruppe i M3U-filen.</small><p id="xtSkipped" class="hint"></p>
 <label class="check"><input type="checkbox" id="xtLogos"> Vis spillelistens logoer</label>
 <div class="xtTable"><table><thead><tr><th>Ta med</th><th>Kanalnavn</th><th>Gruppe</th><th>EPG-ID</th><th>Favoritt</th></tr></thead><tbody id="xtRows"></tbody></table></div>

@@ -1,17 +1,17 @@
-# TiviMate Backup Editor 2.0.3 — Test
+# TiviMate Backup Editor 2.0.3 — Public
 Independent local desktop utility by Hansen IT Support. Not affiliated with TiviMate.
 
 **English · Norsk · Deutsch · Français** — choose your language in the top bar. The interface defaults to your browser language. Channel names and programme titles remain in the source language.
 
 ## Download / Last ned / Herunterladen / Télécharger
 
-### [⬇ macOS — Download DMG (Apple Silicon / M-series)](https://github.com/godtfred1000/tivimate-backup-editor/releases/download/v2.0.2/TiviMate-Backup-Editor-Mac-arm64-v2.0.2.dmg)
+### [⬇ macOS — Download DMG (Apple Silicon / M-series)](https://github.com/godtfred1000/tivimate-backup-editor/releases/download/v2.0.3/TiviMate-Backup-Editor-Mac-arm64-v2.0.3.dmg)
 
-### [⬇ Windows — Download EXE (64-bit)](https://github.com/godtfred1000/tivimate-backup-editor/releases/download/v2.0.2/TiviMate-Backup-Editor-Windows-x64-v2.0.2.exe)
+### [⬇ Windows — Download EXE (64-bit)](https://github.com/godtfred1000/tivimate-backup-editor/releases/download/v2.0.3/TiviMate-Backup-Editor-Windows-x64-v2.0.3.exe)
 
-[Release v2.0.2 — files and release notes](https://github.com/godtfred1000/tivimate-backup-editor/releases/tag/v2.0.2)
+[Release v2.0.3 — files and release notes](https://github.com/godtfred1000/tivimate-backup-editor/releases/tag/v2.0.3)
 
-The links above are for 2.0.2. Pre-release · unsigned/not notarized · Mac Intel not included.
+The links above are for 2.0.3. Pre-release · unsigned/not notarized · Mac Intel not included.
 
 ## Compatibility / Kompatibilitet / Kompatibilität / Compatibilité
 - macOS Apple Silicon (arm64); Windows x64.
@@ -25,7 +25,7 @@ The links above are for 2.0.2. Pre-release · unsigned/not notarized · Mac Inte
 
 ## Getting started
 1. Open the Mac app or Windows executable. Your browser opens a local editor automatically.
-2. Choose Xtream API, M3U (file or URL) or Stalker to edit a live playlist and export M3U. For backup editing, import a copy of your own 5.3.3 .tmb backup.
+2. Choose Xtream API or M3U/M3U Plus/M3U8 (file or URL) to edit a live playlist and export M3U. For backup editing, import a copy of your own 5.3.3 .tmb backup.
 3. Edit channel names, groups, favourites and visibility; reorder groups and channels. Load your own or your provider’s EPG to inspect matches and fill missing or broken logos. Working original logos are protected.
 4. Export a new .tmb and restore it in TiviMate 5.3.3, or try restoring it in 6.0.0 Beta 2. Keep your original backup.
 
@@ -63,10 +63,9 @@ Choose Xtream API on the desktop import screen. Enter the trusted provider base 
 Filter groups, rename a selected group or edit individual names, groups and EPG IDs. Include/exclude applies to all search results across pages. Choose Add to editor to open all checked channels in the main view. Drag groups or channel handles to reorder them. Export includes all checked channels in the current order, even outside the current filter. This builds a local M3U with standard /live/ MPEG-TS URLs. Keep it private because the links contain credentials. Import it as a local M3U playlist in TiviMate. Edits are lost on close or reload. No provider changes, VOD or series.
 
 ## Live playlist workspace
-The three live playlist sources share the two-pane editor. Select channels, add them to the editor, edit, then export before closing. Favorites are copied into a separate group on export. Hidden (unchecked) channels are omitted. Logo previews are optional and contact remote hosts. EPG IDs are editable. Choose M3U for the lightweight workspace. In the 2.0.3 test build, Add to editor creates a static 5.3.3 database with automatic playlist updates disabled. Export .tmb works without a template. Xtream adds a provider XMLTV address. Local recovery copies and exports can contain credentials. Never share them.
+Xtream and M3U share the two-pane editor. Select channels, add them to the editor, edit, then export before closing. Favorites are copied into a separate group on export. Hidden (unchecked) channels are omitted. Logo previews are optional and contact remote hosts. EPG IDs are editable. Choose M3U for the lightweight workspace. In 2.0.3, Add to editor creates a static 5.3.3 database with automatic playlist updates disabled. Export .tmb works without a template. Xtream adds a provider XMLTV address. Local recovery copies and exports can contain credentials. Never share them.
 
 - M3U/M3U8 and M3U Plus accept lists up to 128 MiB (including gzip, UTF-8, UTF-16 with BOM and Windows-1252) with HTTP(S) streams from a local file or direct URL. Relative paths need a remote list. HLS segments, custom player directives and DRM are not imported.
-- Stalker is experimental. Enter the provider URL or endpoint, your registered MAC and optional account credentials. Only direct HTTP(S) playback links are exported. Device-bound sessions, temporary commands and alternative portal APIs may be incompatible. No playback guarantee.
 - Original 5.3.3 backups open in the same editor.
 
 ## Restore / Gjenopprett / Wiederherstellung / Restauration

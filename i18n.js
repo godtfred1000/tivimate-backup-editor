@@ -1,4 +1,24 @@
 const translations={
+ "Utelat film- og serielenker": {
+  "en": "Exclude movie and series links",
+  "de": "Film- und Serienlinks ausschließen",
+  "fr": "Exclure les liens films et séries"
+ },
+ "Den nye backupen er over 64 MiB. Velg færre kanaler.": {
+  "en": "New backup exceeds 64 MiB. Select fewer channels.",
+  "de": "Neue Sicherung über 64 MiB. Weniger Kanäle auswählen.",
+  "fr": "La sauvegarde dépasse 64 Mio. Sélectionnez moins de chaînes."
+ },
+ "Legger inn kanaler …": {
+  "en": "Adding channels …",
+  "de": "Kanäle werden hinzugefügt …",
+  "fr": "Ajout des chaînes …"
+ },
+ "Velg færre kanaler. Maks 300 000 oppføringer og 192 MiB ved overføring.": {
+  "en": "Select fewer channels. Limit of 300,000 entries and 192 MiB per transfer.",
+  "de": "Weniger Kanäle auswählen. Maximal 300.000 Einträge und 192 MiB pro Übertragung.",
+  "fr": "Sélectionnez moins de chaînes. Limite de 300 000 entrées et 192 Mio par transfert."
+ },
  "Spillelisten er over 128 MiB. Be om en mindre liste med bare direkte-TV.": {
   "en": "Playlist exceeds 128 MiB. Request a smaller live TV list.",
   "de": "Liste größer als 128 MiB. Bitte eine kleinere Live-TV-Liste anfordern.",

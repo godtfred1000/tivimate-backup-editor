@@ -12,19 +12,12 @@ with start(Demo) as source, start(app.Handler) as editor, sync_playwright() as p
     p.on('dialog',lambda d:d.accept())
     p.goto(f'http://127.0.0.1:{editor.server_port}/#local=local-test')
     base=f'http://127.0.0.1:{source.server_port}'
-    for kind in ['file','url','stalker','auth']:
-        if kind in ('file','url'):
-            p.click('#m3Open')
-            if kind=='file':
-                p.set_input_files('#m3File',dict(name='demo.m3u8',mimeType='text/plain',buffer=sample.encode()))
-            else:p.fill('#xtServer',base+'/list')
-        else:
-            p.click('#stOpen')
-            p.fill('#xtServer',base+'/c/')
-            p.fill('#stMac','02:00:00:00:00:01')
-            if kind=='auth':
-                p.fill('#xtUser','demo')
-                p.fill('#xtPass','test')
+    assert p.locator('#stOpen, #stOptions, #stMac').count()==0
+    for kind in ['file','url']:
+        p.click('#m3Open')
+        if kind=='file':
+            p.set_input_files('#m3File',dict(name='demo.m3u8',mimeType='text/plain',buffer=sample.encode()))
+        else:p.fill('#xtServer',base+'/list')
         p.click('#xtLogin button')
         p.click('#xtQuick')
         assert p.is_visible('#xtMain')

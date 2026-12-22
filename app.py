@@ -11,11 +11,15 @@ import socket
 import xml.etree.ElementTree as ET
 
 MAX=64*1024*1024
+PLAYLIST_MAX_BYTES=192*1024*1024
+PLAYLIST_MAX_ROWS=300000
 PASSWORD_BYTES=bytes([2,48,98,48,96,13,22,25,55,42,47,2,98,6,4,1,28,13,2,1,64,2,4,108,4,55,6])
+class PlaylistSizeError(ValueError): pass
+
 def playlist_backup(payload):
     import schema533
     items = payload['rows']
-    if not items or len(items)>100000:
+    if not items or len(items)>PLAYLIST_MAX_ROWS:
         raise ValueError()
     c = sqlite3.connect(':memory:')
     files = {
@@ -33,7 +37,7 @@ def playlist_backup(payload):
             movie_groups_sorting,prev_movie_groups_sorting,series_groups_sorting,prev_series_groups_sorting,
             are_new_groups_visible,are_new_movie_groups_visible,are_new_series_groups_visible)
             values(?,?,0,1,0,24,?,1,0,1,1,1,'',0,?,0,0,1,1,1,1,1,1,1,1,1,1,1,1)""",
-            ({'xtream':'Xtream API','m3u':'M3U','stalker':'Stalker'}.get(payload.get('source'),'TV')+' · '+time.strftime('%Y-%m-%d %H%M%S'),
+            ({'xtream':'Xtream API','m3u':'M3U'}.get(payload.get('source'),'TV')+' · '+time.strftime('%Y-%m-%d %H%M%S'),
              'https://example.invalid/'+secrets.token_hex(8)+'.m3u',int(time.time()*1000),len(items))).lastrowid
         c.execute("insert into playlist_tvg_source_assignments(playlist_id,priority) values(?,0)",(pid,))
         guide = payload.get('guide')
@@ -67,7 +71,7 @@ def playlist_backup(payload):
         c.commit()
         result = pack(dict(db=c,files=files,flags=flags))
         if len(result)>MAX:
-            raise ValueError()
+            raise PlaylistSizeError('Den nye backupen er over 64 MiB. Velg færre kanaler.')
         return result
     finally:
         c.close()
@@ -427,12 +431,11 @@ class Handler(BaseHTTPRequestHandler):
                 return self.reply(404,{'error':'Ikke funnet.'})
             except Exception:return self.reply(400,{'error':'Kunne ikke lese eller eksportere backupen.'})
     def do_POST(self):
-        if self.path in ("/api/xtream", "/api/m3u", "/api/stalker"):
+        if self.path in ("/api/xtream", "/api/m3u"):
             import xtream, playlist_sources as sources
             fetch, error = {
                 '/api/xtream': (xtream.fetch_live, xtream.ERROR),
                 '/api/m3u': (sources.m3u, sources.INVALID),
-                '/api/stalker': (sources.stalker, sources.PORTAL)
             }[self.path]
             if not (getattr(self.server, "desktop", False) and self.desktop_guard() and self.session()):
                 return self.reply(403, {"error": "Kun lokal tilgang."})
@@ -489,12 +492,22 @@ class Handler(BaseHTTPRequestHandler):
                             start_guide_job(s,home,data.get('url','').strip(),'own','Egen EPG-URL',None,self.server.data_dir)
                     return self.reply(200,{'ok':True})
                 if path=='/api/import' or (path=='/api/playlist-import' and getattr(self.server,'desktop',False)):
-                    raw=self.body()
                     if path=='/api/playlist-import':
                         try:
-                            raw=playlist_backup(json.loads(raw))
+                            payload=json.loads(self.body(PLAYLIST_MAX_BYTES))
+                        except ValueError:
+                            raise ValueError('Velg færre kanaler. Maks 300 000 oppføringer og 192 MiB ved overføring.') from None
+                        if isinstance(payload,dict) and isinstance(payload.get('rows'),list) and len(payload['rows'])>PLAYLIST_MAX_ROWS:
+                            raise ValueError('Velg færre kanaler. Maks 300 000 oppføringer og 192 MiB ved overføring.')
+                        try:
+                            raw=playlist_backup(payload)
+                            del payload
+                        except PlaylistSizeError:
+                            raise
                         except Exception:
                             raise ValueError('Handlingen kunne ikke fullføres. Ingen endring ble lagret.') from None
+                    else:
+                        raw=self.body()
                     c,files,flags=unpack(raw)
                     if getattr(self.server,'desktop',False):
                         stamp=time.strftime('%Y%m%d-%H%M%S')+'-'+secrets.token_hex(3)

@@ -1,6 +1,6 @@
 const $=id=>document.getElementById(id);let playlists=[],groups=[],channels=[],epgs=[],p=0,g=null,page=0,selected=new Set(),drag=null;const PAGE=100;let activeGuide=null,mainAudit=new Map(),guideBusy=false;
 function notice(t,err=false){$('notice').textContent=t;$('notice').className=err?'error':''}
-async function api(path,body,raw=false){const opt=body===undefined?{}:{method:'POST',headers:{'Content-Type':raw?'application/octet-stream':'application/json'},body:raw?body:JSON.stringify(body)};const res=await fetch('/api/'+path,opt);let data=await res.json();if(!res.ok)throw Error(t(data.error||'Feil'));return data}
+async function api(path,body,raw=false){const opt=body===undefined?{}:{method:'POST',headers:{'Content-Type':raw?'application/octet-stream':'application/json'},body:raw?body:JSON.stringify(body)};const res=await fetch('/api/'+path,opt);let data=await res.json();if(!res.ok)throw Error(t(data.error||'Feil')+(data.detail?' ('+data.detail+')':''));return data}
 function run(fn){return async e=>{try{await fn(e)}catch(x){notice(x.message,true)}}}
 function show(id){for(const n of ['login','importPanel','workspace'])$(n).hidden=n!==id;$('logout').hidden=id==='login';$('status').textContent=id==='login'?t('Ikke innlogget'):id==='workspace'?t('Backup åpnet'):t('Klar til import')}
 function el(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}
@@ -205,16 +205,13 @@ init();
   mode=kind;
   dialog.querySelector('h2').textContent=main.querySelector('strong').textContent=title;
   $('m3Options').hidden=kind!=='m3u';
-  $('stOptions').hidden=kind!=='stalker';
-  $('stMac').required=kind==='stalker';
   $('xtAuth').hidden=kind==='m3u';
   $('xtPass').required=$('xtUser').required=kind==='xtream';
   $('xtServer').required=kind!=='m3u';
-  $('xtServer').placeholder=kind==='m3u'?'https://example.org/list.m3u':kind==='stalker'?'https://example.org/c/':'https://example.org:8443';
+  $('xtServer').placeholder=kind==='m3u'?'https://example.org/list.m3u':'https://example.org:8443';
   dialog.showModal();
  }
  $('xtOpen').onclick=()=>openSource('xtream','Xtream API');
- $('stOpen').onclick=()=>openSource('stalker','Stalker Portal');
  $('m3Open').onclick=()=>openSource('m3u','M3U / M3U Plus / M3U8');
  $('xtLogos').onchange=()=>render(offset);
  $('xtClose').onclick=close;
@@ -231,6 +228,8 @@ init();
   buttons.forEach(b=>b.disabled=true);
   const token=generation;
   try{
+   const status=t('Legger inn kanaler …');
+   if(dialog.open)$('xtStatus').textContent=status;else notice(status);
    await api('playlist-import',{rows:chosen,source:mode,guide});
    if(token!==generation)return;
    dirty=false;
@@ -402,6 +401,13 @@ init();
  search.oninput=filter.onchange=()=>render();
  $('xtPrev').onclick=()=>render(offset-50);
  $('xtNext').onclick=()=>render(offset+50);
+ $('xtExcludeVod').onclick=()=>{
+  for(const r of matches){
+   const path=(r.url||'').split(/[?#]/,1)[0];
+   if(/\/(movie|series)\/|\.(mp4|mkv|avi|mov|m4v|webm)$/i.test(path))r.include=false;
+  }
+  dirty=true;render(offset);
+ };
  for(const id of ['xtAll','xtNone'])$(id).onclick=()=>{
   matches.forEach(r=>r.include=id==='xtAll');dirty=true;render(offset);
  };
@@ -426,13 +432,14 @@ init();
   $('xtStatus').textContent=t('Henter kanaler …');
   try{
    const source=mode;
-   const payload=source==='m3u'?(file?file:{server,allowHttp}):{server,user,password,allowHttp,mac:$('stMac').value};
+   const payload=source==='m3u'?(file?file:{server,allowHttp}):{server,user,password,allowHttp};
    if(token!==generation||!dialog.open)return;
    const data=await api(source,payload,source==='m3u'&&!!file);
    if(token!==generation||!dialog.open)return;
    guide=source==='xtream'?server.replace(/[/]+$/,'')+'/xmltv.php?'+new URLSearchParams({username:user,password}):'';
    prefix=server.replace(/\/+$/,'')+'/live/'+encodeURIComponent(user)+'/'+encodeURIComponent(password)+'/';
    rows=data.map(r=>({...r,group:r.group.trim()||t('Uten gruppe'),include:true}));
+   $('xtExcludeVod').hidden=source!=='m3u';
    form.reset();form.hidden=true;$('xtEditor').hidden=false;
    $('xtStatus').textContent='';groups();render();
   }catch(err){

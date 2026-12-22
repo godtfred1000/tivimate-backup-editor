@@ -3,6 +3,7 @@ import json
 import re
 from http.cookiejar import CookieJar
 from urllib.parse import quote, urlencode, urljoin, urlsplit
+from urllib.error import HTTPError
 from urllib.request import build_opener, HTTPCookieProcessor, Request
 from xtream import NoRedirect
 
@@ -30,12 +31,15 @@ def server(data):
     return address
 
 
+class PortalError(ValueError):
+    pass
+
 def read(client, request):
     with client.open(request, timeout=20) as response:
         raw = response.read(LIMIT + 1)
     if len(raw) > LIMIT:
         raise ValueError
-    return raw.decode('utf-8-sig')
+    return decode_playlist(raw)
 
 
 import gzip
@@ -106,6 +110,26 @@ def m3u(data):
     return rows
 
 
+def profile_hint(profile):
+    # Only return fixed labels. Portal messages may contain account details.
+    if str(profile.get('auth_second_step','')).lower() in ('true','1'):
+        return 'SECOND_STEP'
+    message = ' '.join(str(profile.get(k,''))[:512].lower()
+                       for k in ('error','msg','message','reason','error_message'))
+    for label, fragments in (
+        ('EXPIRED', ('expired','subscription ended')),
+        ('BLOCKED', ('blocked','disabled','banned')),
+        ('DEVICE', ('device id','device_id','serial number','wrong stb','stb type','stb_type')),
+        ('LOGIN', ('login required','authorization required','password required')),
+        ('TOKEN', ('invalid token','token invalid')),
+        ('VERSION', ('firmware','unsupported version')),
+        ('REGISTRATION', ('not registered','unknown mac','invalid mac')),
+    ):
+        if any(fragment in message for fragment in fragments):
+            return label
+    return 'UNSPECIFIED'
+
+
 def stalker(data):
     base = server(data).rstrip('/')
     if urlsplit(base).query:
@@ -117,31 +141,67 @@ def stalker(data):
     mac = data['mac'].strip().upper().replace('-', ':')
     if not re.fullmatch(r'(?:[0-9A-F]{2}:){5}[0-9A-F]{2}', mac):
         raise ValueError
-    client = build_opener(NoRedirect(), HTTPCookieProcessor(CookieJar()))
+    jar = CookieJar()
+    client = build_opener(NoRedirect(), HTTPCookieProcessor(jar))
     headers = {'Cookie':'mac='+quote(mac, safe='')+'; stb_lang=en; timezone=UTC',
-               'Accept':'application/json', 'User-Agent':'TiviMate Backup Editor v2.0.3 Test'}
+               'Accept':'application/json', 'User-Agent':'TiviMate Backup Editor v2.0.3 Public'}
 
     def call(kind, action, **params):
         q = urlencode(dict(type=kind, action=action, JsHttpRequest='1-xml', **params))
-        return json.loads(read(client, Request(base+'?'+q, headers=headers)))['js']
+        try:
+            request = Request(base+'?'+q, headers=headers)
+            # urllib skips session cookies if the request already carries a Cookie header.
+            request.remove_header('Cookie')
+            jar.add_cookie_header(request)
+            cookies = request.get_header('Cookie', '').split('; ')
+            extra = [c for c in cookies if c and c.partition('=')[0] not in ('mac','stb_lang','timezone')]
+            request.remove_header('Cookie')
+            request.add_header('Cookie', '; '.join([headers['Cookie']] + extra))
+            reply = json.loads(read(client, request))
+            if not isinstance(reply, dict) or reply.get('js') is None:
+                raise ValueError
+            return reply['js']
+        except HTTPError as exc:
+            raise PortalError(f'{action} · HTTP {exc.code}') from None
+        except OSError:
+            raise PortalError(action+' · NETWORK') from None
+        except ValueError:
+            raise PortalError(action+' · RESPONSE') from None
 
-    token = call('stb','handshake',token='')['token']
+    handshake = call('stb','handshake',token='')
+    token = handshake.get('token') if isinstance(handshake,dict) else None
     if not token or not isinstance(token,str):
-        raise ValueError
+        raise PortalError('handshake · TOKEN')
     headers['Authorization'] = 'Bearer '+token
     if data.get('user') or data.get('password'):
         if not (data.get('user') and data.get('password')):
             raise ValueError
         auth = call('stb','do_auth', login=data['user'], password=data['password'])
         if not auth or (isinstance(auth,dict) and (auth.get('error') or auth.get('status') in (False,'0'))):
-            raise ValueError
-    profile = call('stb','get_profile')
-    if not isinstance(profile,dict) or profile.get('error') or str(profile.get('status',0)) != '0':
-        raise ValueError
-    genres = {str(g['id']):g.get('title') or g.get('name') or '' for g in call('itv','get_genres')}
+            raise PortalError('do_auth · AUTH')
+    profile = call('stb','get_profile', hd=1, ver=headers['User-Agent'],
+                   stb_type='PC', client_type='PC',
+                   lang='en')
+    if not isinstance(profile,dict) or not profile:
+        raise PortalError('get_profile · RESPONSE')
+    status = str(profile.get('status',0)).strip()
+    if status != '0':
+        code = status if re.fullmatch(r'[0-9]{1,3}',status) else '?'
+        raise PortalError('get_profile · STATUS '+code+' · '+profile_hint(profile))
+    if profile.get('error') not in (None, False, '', '0'):
+        raise PortalError('get_profile · ERROR')
+    groups = call('itv','get_genres')
+    if isinstance(groups, dict):
+        groups = groups.get('data', list(groups.values()))
+    genres = {str(g['id']):g.get('title') or g.get('name') or '' for g in groups
+              if isinstance(g,dict) and 'id' in g}
     items = call('itv','get_all_channels')
     rows = []
-    for ch in (items['data'] if isinstance(items,dict) else items):
+    if isinstance(items, dict):
+        items = items.get('data', list(items.values()))
+    if not isinstance(items, list):
+        raise PortalError('get_all_channels · RESPONSE')
+    for ch in items:
         cmd = str(ch.get('cmd') or '').strip()
         url = re.sub(r'^(ffmpeg|auto)\s+', '', cmd)
         if (not web(url) or urlsplit(url).hostname in ('localhost','127.0.0.1','::1')
@@ -153,5 +213,5 @@ def stalker(data):
                          epg=str(ch.get('xmltv_id') or ch.get('epg_id') or ''),
                          logo=logo if web(logo) else '', url=url))
     if not rows:
-        raise ValueError
+        raise PortalError("get_all_channels · EMPTY")
     return rows
