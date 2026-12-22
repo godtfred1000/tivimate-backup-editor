@@ -1,4 +1,9 @@
 const translations={
+ "Vises ikke backupen i TiviMate? Åpne .tmb-filen i en filbehandler på TV-boksen og velg «Åpne med» → TiviMate. Ta en kopi av dagens oppsett før du gjenoppretter.": {
+  "en": "Backup missing in TiviMate? Open the .tmb file in a file manager on your TV device and choose “Open with” → TiviMate. Back up your current setup before restoring.",
+  "de": "Sicherung in TiviMate nicht sichtbar? Öffnen Sie die .tmb-Datei im Dateimanager der TV-Box und wählen Sie „Öffnen mit“ → TiviMate. Sichern Sie vorher Ihre aktuellen Einstellungen.",
+  "fr": "Sauvegarde invisible dans TiviMate ? Ouvrez le fichier .tmb dans le gestionnaire de fichiers du boîtier TV et choisissez « Ouvrir avec » → TiviMate. Sauvegardez vos réglages actuels avant la restauration."
+ },
  "Åpne full editor": {
   "en": "Open full editor",
   "de": "Vollständigen Editor öffnen",

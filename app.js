@@ -21,7 +21,7 @@ function offerDriveCopy(blob,filename){
     const error=el('p','','error');
     error.setAttribute('role','alert');
     dialog.append(el('h2',t('Vil du også lagre en kopi på Google Disk?')),
-        el('p',filename),el('p',t('Velg Google Disk → Min disk → TiviMate → Backups. Backupen kan inneholde innloggingsopplysninger. Bruk en privat mappe.')));
+        el('p',filename),el('p',t('Vises ikke backupen i TiviMate? Åpne .tmb-filen i en filbehandler på TV-boksen og velg «Åpne med» → TiviMate. Ta en kopi av dagens oppsett før du gjenoppretter.')),el('p',t('Velg Google Disk → Min disk → TiviMate → Backups. Backupen kan inneholde innloggingsopplysninger. Bruk en privat mappe.')));
     if(typeof window.showSaveFilePicker==='function')dialog.append(save);
     dialog.append(el('p',t('Bruker du Disk på nettet? Åpne Backups og last opp den nedlastede filen manuelt.')),web,error,skip);
     skip.onclick=()=>dialog.close();

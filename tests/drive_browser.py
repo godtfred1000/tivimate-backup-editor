@@ -18,6 +18,7 @@ with sync_playwright() as pw:
    with p.expect_download(timeout=3000) as dl:p.evaluate("document.getElementById('export').click()")
    assert dl.value.path().read_bytes()==b'synthetic'
    d=p.locator('dialog[open]')
+   assert {'no':'filbehandler','en':'file manager','de':'Dateimanager','fr':'gestionnaire de fichiers'}[lang] in d.inner_text()
    print(lang,action,d.locator('h2').inner_text(timeout=2000))
    if action=='web':assert d.locator('button').count()==1
    if action in ['skip','web']:d.locator('button').last.click()

@@ -422,7 +422,7 @@ class Handler(BaseHTTPRequestHandler):
                 if path=='/api/export':
                     data=pack(s)
                     if getattr(self.server,'desktop',False):save_latest(s,data)
-                    filename='TiviMate_backup_'+time.strftime('%Y%m%d_%H%M%S')+'_v5332.tmb'
+                    filename='TiviMate_backup_'+time.strftime('%Y%m%d_%H%M%S')+'_'+secrets.token_hex(6)+'_v5332.tmb'
                     return self.reply(200,data,'application/octet-stream',filename=filename)
                 return self.reply(404,{'error':'Ikke funnet.'})
             except Exception:return self.reply(400,{'error':'Kunne ikke lese eller eksportere backupen.'})

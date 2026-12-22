@@ -68,3 +68,13 @@ The three live playlist sources share the two-pane editor. Select channels, add 
 - M3U/M3U8 accepts UTF-8 channel lists with HTTP(S) streams from a local file or direct URL. Relative paths need a remote list. HLS segments, custom player directives and DRM are not imported.
 - Stalker is experimental. Enter the provider URL or endpoint, your registered MAC and optional account credentials. Only direct HTTP(S) playback links are exported. Device-bound sessions, temporary commands and alternative portal APIs may be incompatible. No playback guarantee.
 - Original 5.3.3 backups open in the same editor.
+
+## Restore / Gjenopprett / Wiederherstellung / Restauration
+
+Vises ikke backupen i TiviMate? Åpne .tmb-filen i en filbehandler på TV-boksen og velg «Åpne med» → TiviMate. Ta en kopi av dagens oppsett før du gjenoppretter.
+
+Backup missing in TiviMate? Open the .tmb file in a file manager on your TV device and choose “Open with” → TiviMate. Back up your current setup before restoring.
+
+Sicherung in TiviMate nicht sichtbar? Öffnen Sie die .tmb-Datei im Dateimanager der TV-Box und wählen Sie „Öffnen mit“ → TiviMate. Sichern Sie vorher Ihre aktuellen Einstellungen.
+
+Sauvegarde invisible dans TiviMate ? Ouvrez le fichier .tmb dans le gestionnaire de fichiers du boîtier TV et choisissez « Ouvrir avec » → TiviMate. Sauvegardez vos réglages actuels avant la restauration.
