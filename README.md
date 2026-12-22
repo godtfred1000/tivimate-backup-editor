@@ -1,4 +1,4 @@
-# TiviMate Backup Editor 2.0.2 — Public
+# TiviMate Backup Editor 2.0.3 — Test
 Independent local desktop utility by Hansen IT Support. Not affiliated with TiviMate.
 
 **English · Norsk · Deutsch · Français** — choose your language in the top bar. The interface defaults to your browser language. Channel names and programme titles remain in the source language.
@@ -11,7 +11,7 @@ Independent local desktop utility by Hansen IT Support. Not affiliated with Tivi
 
 [Release v2.0.2 — files and release notes](https://github.com/godtfred1000/tivimate-backup-editor/releases/tag/v2.0.2)
 
-Pre-release · unsigned/not notarized · Mac Intel not included.
+The links above are for 2.0.2. Pre-release · unsigned/not notarized · Mac Intel not included.
 
 ## Compatibility / Kompatibilitet / Kompatibilität / Compatibilité
 - macOS Apple Silicon (arm64); Windows x64.
@@ -60,11 +60,11 @@ Verify donation link, run packaged tests on both operating systems, inspect all 
 ## Xtream API live TV
 Choose Xtream API on the desktop import screen. Enter the trusted provider base URL including port, username and password. Prefer HTTPS. HTTP discloses credentials in transit. The provider receives two read requests for categories and live streams and may log their URLs. Redirects are disabled.
 
-Filter groups, rename a selected group or edit individual names, groups and EPG IDs. Include/exclude applies to all search results across pages. Choose Add to editor to open all checked channels in the main view. Drag groups or channel handles to reorder them. Export includes all checked channels in the current order, even outside the current filter. This builds a local M3U with standard /live/ MPEG-TS URLs. Keep it private because the links contain credentials. Import it as a local M3U playlist in TiviMate. Edits are lost on close or reload. No provider changes, VOD, series, or .tmb conversion.
+Filter groups, rename a selected group or edit individual names, groups and EPG IDs. Include/exclude applies to all search results across pages. Choose Add to editor to open all checked channels in the main view. Drag groups or channel handles to reorder them. Export includes all checked channels in the current order, even outside the current filter. This builds a local M3U with standard /live/ MPEG-TS URLs. Keep it private because the links contain credentials. Import it as a local M3U playlist in TiviMate. Edits are lost on close or reload. No provider changes, VOD or series.
 
 ## Live playlist workspace
-The three live playlist sources share the two-pane editor. Select channels, add them to the editor, edit, then export before closing. Favorites are copied into a separate group on export. Hidden (unchecked) channels are omitted. Logo previews are optional and contact remote hosts. EPG IDs are editable. Playlist edits never update a provider or create a TiviMate database.
+The three live playlist sources share the two-pane editor. Select channels, add them to the editor, edit, then export before closing. Favorites are copied into a separate group on export. Hidden (unchecked) channels are omitted. Logo previews are optional and contact remote hosts. EPG IDs are editable. Choose M3U for the lightweight workspace. In the 2.0.3 test build, Add to editor creates a static 5.3.3 database with automatic playlist updates disabled. Export .tmb works without a template. Xtream adds a provider XMLTV address. Local recovery copies and exports can contain credentials. Never share them.
 
 - M3U/M3U8 accepts UTF-8 channel lists with HTTP(S) streams from a local file or direct URL. Relative paths need a remote list. HLS segments, custom player directives and DRM are not imported.
 - Stalker is experimental. Enter the provider URL or endpoint, your registered MAC and optional account credentials. Only direct HTTP(S) playback links are exported. Device-bound sessions, temporary commands and alternative portal APIs may be incompatible. No playback guarantee.
-- TiviMate backup editing is a separate workflow using the 5.3.3 format.
+- Original 5.3.3 backups open in the same editor.

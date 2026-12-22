@@ -5,7 +5,7 @@ jobs:
   build:
     strategy:
       matrix:
-        os: [macos-15, windows-latest]
+        os: [macos-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -22,11 +22,11 @@ jobs:
               subprocess.run([sys.executable, str(test)], check=True)
       - if: runner.os == 'macOS'
         run: |
-          python -m PyInstaller --noconfirm --clean --windowed --name "TiviMate Backup Editor Public" --osx-bundle-identifier no.hansenitsupport.tivimatebackupeditor.public --add-data "index.html:." --add-data "app.js:." --add-data "i18n.js:." --add-data "LICENSE:." --add-data "style.css:." desktop.py
-          "dist/TiviMate Backup Editor Public.app/Contents/MacOS/TiviMate Backup Editor Public" --self-test frozen-test.txt
+          python -m PyInstaller --noconfirm --clean --windowed --name "TiviMate Backup Editor 2.0.3 Test" --osx-bundle-identifier no.hansenitsupport.tivimatebackupeditor.test203 --add-data "index.html:." --add-data "app.js:." --add-data "i18n.js:." --add-data "LICENSE:." --add-data "style.css:." desktop.py
+          "dist/TiviMate Backup Editor 2.0.3 Test.app/Contents/MacOS/TiviMate Backup Editor 2.0.3 Test" --self-test frozen-test.txt
           grep -q "^PASS:" frozen-test.txt
           test "$(uname -m)" = arm64
-          hdiutil create -volname "TiviMate Backup Editor Public" -srcfolder "dist/TiviMate Backup Editor Public.app" -format UDZO TiviMate-Backup-Editor-Mac.dmg
+          hdiutil create -volname "TiviMate Backup Editor 2.0.3 Test" -srcfolder "dist/TiviMate Backup Editor 2.0.3 Test.app" -format UDZO TiviMate-Backup-Editor-Mac.dmg
       - if: runner.os == 'Windows'
         run: |
           python -m PyInstaller --noconfirm --clean --onefile --name TiviMate-Backup-Editor-Windows-x64 --add-data "index.html;." --add-data "app.js;." --add-data "i18n.js;." --add-data "LICENSE;." --add-data "style.css;." desktop.py

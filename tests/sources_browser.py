@@ -26,7 +26,7 @@ with start(Demo) as source, start(app.Handler) as editor, sync_playwright() as p
                 p.fill('#xtUser','demo')
                 p.fill('#xtPass','test')
         p.click('#xtLogin button')
-        p.click('#xtEnter')
+        p.click('#xtQuick')
         assert p.is_visible('#xtMain')
         p.locator('#xtRows tr').first.locator('input').nth(1).fill('New channel')
         p.locator('#xtRows tr').first.locator('input').last.check()

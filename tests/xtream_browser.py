@@ -25,7 +25,7 @@ with start(Provider) as source, start(app.Handler) as editor, sync_playwright() 
         p.locator('#xtRows input').nth(1).fill('Demo HD')
         p.locator('#xtRows input').nth(2).fill('News')
         p.locator('#xtRows input').nth(3).fill('new.id')
-        p.click("#xtEnter")
+        p.click("#xtQuick")
         assert p.is_visible("#xtMain") and not p.is_visible("#xt")
         assert p.locator("#xtGroups button").count()==2
         p.locator("#xtGroups button").last.click()

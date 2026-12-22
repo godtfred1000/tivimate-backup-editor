@@ -25,6 +25,11 @@ def open_editor(url):
         print('Åpne denne lokale adressen i nettleseren:',url,flush=True)
 
 def self_test(report):
+    demo = dict(name="TV",url="https://example.invalid/t",group="News",favorite=True,epg="test",logo="")
+    db,_,_ = app.unpack(app.playlist_backup({"rows":[demo],"source":"xtream","guide":"https://example.invalid/xmltv.php"}))
+    assert app.list_groups(db,1)[0]["count"] == 1 and app.provider_sources(db,1)
+    assert db.execute("select is_favorite from channels").fetchone()[0] == 1
+    db.close()
     with tempfile.TemporaryDirectory() as d:
         server=ThreadingHTTPServer(('127.0.0.1',0),app.Handler)
         server.password=secrets.token_urlsafe(32);server.desktop=True;server.data_dir=Path(d)
@@ -62,7 +67,7 @@ def self_test(report):
             assert next(Path(d).glob('Backups/*/Original.tmb')).read_bytes()==raw
             post('desktop/quit',{});thread.join(10)
             assert not thread.is_alive()
-            Path(report).write_text('PASS: M3U file + URL, Stalker demo, Xtream demo, local HTML, login, backup import/export, recovery copy, shutdown')
+            Path(report).write_text('PASS: playlist to TMB, M3U file + URL, Stalker demo, Xtream demo, local HTML, login, backup import/export, recovery copy, shutdown')
         finally:
             if thread.is_alive():server.shutdown()
             server.server_close()
@@ -75,11 +80,11 @@ def main():
             raise
         return
     if sys.platform=='darwin':
-        home=Path.home()/'Library'/'Application Support'/'TiviMate Backup Editor Public'
+        home=Path.home()/'Library'/'Application Support'/'TiviMate Backup Editor 2.0.3 Test'
     elif sys.platform=='win32':
-        home=Path(os.environ.get('LOCALAPPDATA', str(Path.home()))) / 'TiviMate Backup Editor Public'
+        home=Path(os.environ.get('LOCALAPPDATA', str(Path.home()))) / 'TiviMate Backup Editor 2.0.3 Test'
     else:
-        home=Path.home()/'.local'/'share'/'tivimate-backup-editor-public'
+        home=Path.home()/'.local'/'share'/'tivimate-backup-editor-203-test'
     home.mkdir(parents=True,exist_ok=True,mode=0o700)
     server=ThreadingHTTPServer(('127.0.0.1',0),app.Handler)
     server.password=secrets.token_urlsafe(32)

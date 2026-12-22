@@ -12,6 +12,66 @@ import xml.etree.ElementTree as ET
 
 MAX=64*1024*1024
 PASSWORD_BYTES=bytes([2,48,98,48,96,13,22,25,55,42,47,2,98,6,4,1,28,13,2,1,64,2,4,108,4,55,6])
+def playlist_backup(payload):
+    import schema533
+    items = payload['rows']
+    if not items or len(items)>100000:
+        raise ValueError()
+    c = sqlite3.connect(':memory:')
+    files = {
+        'ar.tvplayer.tv_preferences.xml': b'<map><int name="tvPlayerBgMigrationVersion" value="2"/><int name="prefVersion" value="1"/></map>',
+        'ar.tvplayer.tv_playlist_categories_prefs.xml': b'<map><int name="prefVersion" value="1"/></map>'
+    }
+    flags = bytes([2,2])
+    try:
+        c.executescript(schema533.SQL)
+        pid = c.execute("""insert into playlists
+            (name,url,is_vod,is_enabled,auto_update,update_interval_hours,last_update_time,
+            include_tv_channels,include_vod,is_expanded,is_expanded_in_movies,is_expanded_in_series,
+            tvg_urls,tvg_shift,channel_count,movie_count,series_count,is_visible_in_all_channels,
+            is_visible_in_all_favorites,logos_priority,groups_sorting,prev_groups_sorting,
+            movie_groups_sorting,prev_movie_groups_sorting,series_groups_sorting,prev_series_groups_sorting,
+            are_new_groups_visible,are_new_movie_groups_visible,are_new_series_groups_visible)
+            values(?,?,0,1,0,24,?,1,0,1,1,1,'',0,?,0,0,1,1,1,1,1,1,1,1,1,1,1,1)""",
+            ({'xtream':'Xtream API','m3u':'M3U','stalker':'Stalker'}.get(payload.get('source'),'TV')+' · '+time.strftime('%Y-%m-%d %H%M%S'),
+             'https://example.invalid/'+secrets.token_hex(8)+'.m3u',int(time.time()*1000),len(items))).lastrowid
+        c.execute("insert into playlist_tvg_source_assignments(playlist_id,priority) values(?,0)",(pid,))
+        guide = payload.get('guide')
+        if guide:
+            parsed = urlsplit(guide)
+            if parsed.scheme not in ('https','http') or not parsed.hostname or parsed.username is not None:
+                raise ValueError()
+            sid = c.execute("insert into tvg_sources(playlist_id,type,name,url,time_offset,last_update_time) values(?,1,'Xtream XMLTV',?,0,0)",(pid,guide)).lastrowid
+            c.execute("update playlist_tvg_source_assignments set tvg_source_id=? where playlist_id=?",(sid,pid))
+        groups = {}
+        for pos, item in enumerate(items):
+            url = item['url']
+            parsed = urlsplit(url)
+            if parsed.scheme not in ('http','https','rtsp','rtmp','udp','rtp') or not parsed.netloc or any(ord(ch)<32 for ch in url):
+                raise ValueError()
+            group = item['group'].strip() or 'TV'
+            if group not in groups:
+                gid = c.execute("""insert into channel_groups(playlist_id,name,is_custom,position_in_playlist)
+                    values(?,?,0,?)""",(pid,group,len(groups))).lastrowid
+                groups[group] = [gid,0]
+            gid, index = groups[group]
+            groups[group][1] += 1
+            cid = c.execute("""insert into channels
+                (playlist_id,name,url,logo,original_group_id,tvg_id,tvg_name,tvg_shift,tvg_ch_no,
+                drm_scheme,drm_license_url,position_in_playlist,position_in_group,is_visible,is_blocked,
+                is_favorite,last_turn_on_time,last_group_type_id,last_group_playlist_id,watch_time,
+                display_mode,user_tvg_id,blocked_tvg_ids)
+                values(?,?,?,?,?,?,'',0,-1,'','',?,?,1,0,?,0,0,0,0,1,'','')""",
+                (pid,item['name'],url,item['logo'],gid,item['epg'],pos,index,int(bool(item['favorite'])))).lastrowid
+            c.execute('insert into channel_group_links(channel_id,group_id) values(?,?)',(cid,gid))
+        c.commit()
+        result = pack(dict(db=c,files=files,flags=flags))
+        if len(result)>MAX:
+            raise ValueError()
+        return result
+    finally:
+        c.close()
+
 def key(s): return hashlib.pbkdf2_hmac('sha256',PASSWORD_BYTES,s+b'k9Hm4xRpQ2nVbT7w',100000,32)
 def unpack(data):
     kind = formats.identify(data) if len(data) <= MAX else formats.UNKNOWN
@@ -362,7 +422,7 @@ class Handler(BaseHTTPRequestHandler):
                 if path=='/api/export':
                     data=pack(s)
                     if getattr(self.server,'desktop',False):save_latest(s,data)
-                    filename='TiviMate_editor_'+time.strftime('%Y%m%d-%H%M%S')+'-'+secrets.token_hex(2)+'_v5332.tmb'
+                    filename='TiviMate_backup_'+time.strftime('%Y%m%d_%H%M%S')+'_v5332.tmb'
                     return self.reply(200,data,'application/octet-stream',filename=filename)
                 return self.reply(404,{'error':'Ikke funnet.'})
             except Exception:return self.reply(400,{'error':'Kunne ikke lese eller eksportere backupen.'})
@@ -423,8 +483,14 @@ class Handler(BaseHTTPRequestHandler):
                         else:
                             start_guide_job(s,home,data.get('url','').strip(),'own','Egen EPG-URL',None,self.server.data_dir)
                     return self.reply(200,{'ok':True})
-                if path=='/api/import':
-                    raw=self.body(); c,files,flags=unpack(raw)
+                if path=='/api/import' or (path=='/api/playlist-import' and getattr(self.server,'desktop',False)):
+                    raw=self.body()
+                    if path=='/api/playlist-import':
+                        try:
+                            raw=playlist_backup(json.loads(raw))
+                        except Exception:
+                            raise ValueError('Handlingen kunne ikke fullføres. Ingen endring ble lagret.') from None
+                    c,files,flags=unpack(raw)
                     if getattr(self.server,'desktop',False):
                         stamp=time.strftime('%Y%m%d-%H%M%S')+'-'+secrets.token_hex(3)
                         s['backup_dir']=self.server.data_dir/'Backups'/stamp

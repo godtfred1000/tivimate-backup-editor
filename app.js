@@ -196,7 +196,7 @@ init();
 // Xtream stays in browser memory. No provider data enters backup autosave.
 ;(()=>{
  const dialog=$('xt'), form=$('xtLogin'), filter=$('xtFilter'), search=$('xtSearch');
- let rows=[], matches=[], offset=0, prefix='', dirty=false, generation=0;
+ let guide='', rows=[], matches=[], offset=0, prefix='', dirty=false, generation=0;
  function close(){
   if(!dirty||confirm(t('Forkaste endringene i spillelisten?')))dialog.close();
  }
@@ -221,7 +221,29 @@ init();
  dialog.oncancel=e=>{e.preventDefault();close()};
  const main=$('xtMain'), panel=$('xtEditor'), save=$('xtSave'), bar=save.parentElement;
  let inMain=false, dragged=null;
- $('xtEnter').onclick=()=>{
+ async function fullEditor(){
+  const chosen=rows.filter(r=>r.include&&r.url!=='').map(r=>({
+   name:r.name.trim()||String(r.id),group:r.group,epg:r.epg,logo:validLogo(r.logo)?r.logo:'',
+   favorite:!!r.favorite,url:r.url??(prefix+r.id+'.ts')
+  }));
+  if(!chosen.length||!confirm(t('Lag en statisk 5.3.3-liste? Lokale sikkerhetskopier kan inneholde passord. Ikke del dem.')+' '+$('xtSkipped').textContent))return;
+  const buttons=['xtFull','xtEnter','xtQuick','xtBack','xtClose'].map($);
+  buttons.forEach(b=>b.disabled=true);
+  const token=generation;
+  try{
+   await api('playlist-import',{rows:chosen,source:mode,guide});
+   if(token!==generation)return;
+   dirty=false;
+   if(inMain)leave();else dialog.close();
+   $('groupSearch').value=$('channelSearch').value='';
+   selected.clear();page=0;
+   await load();show('workspace');notice('');await restoreOwnGuide();
+  }catch(err){
+   if(dialog.open)$('xtStatus').textContent=err.message;else notice(err.message,true);
+  }finally{buttons.forEach(b=>b.disabled=false);count()}
+ }
+ $('xtFull').onclick=$('xtEnter').onclick=fullEditor;
+ $('xtQuick').onclick=()=>{
   rows=rows.filter(r=>r.include);
   if(!rows.length)return;
   inMain=true;
@@ -231,7 +253,7 @@ init();
   $('xtPane').append(panel);
   main.querySelector('.actions').append(save);
   save.classList.add('primary');
-  filter.hidden=$('xtEnter').hidden=true;
+  filter.hidden=$('xtQuick').hidden=$('xtEnter').hidden=true;
   $('status').textContent=main.querySelector('strong').textContent;
   search.value='';notice('');
   groups();render();
@@ -241,9 +263,9 @@ init();
   inMain=false;
   main.hidden=true;
   dialog.append(panel);
-  bar.insertBefore(save,$('xtEnter'));
+  bar.insertBefore(save,$('xtQuick'));
   save.classList.remove('primary');
-  filter.hidden=$('xtEnter').hidden=false;
+  filter.hidden=$('xtQuick').hidden=$('xtEnter').hidden=false;
   $('xtGroups').replaceChildren();$('xtFind').value='';$('xtTitle').textContent='';
   dragged=null;reset();show('importPanel');
   return true;
@@ -298,7 +320,7 @@ init();
  };
  dialog.onclose=()=>{if(!inMain)reset()};
  function reset(){
-  generation++; $('xtLogos').checked=false; rows=[]; matches=[]; prefix=''; dirty=false;
+  generation++; $('xtLogos').checked=false; rows=[]; matches=[]; guide=''; prefix=''; dirty=false;
   form.reset(); form.hidden=false; form.querySelector('button').disabled=false;
   $('xtEditor').hidden=true; $('xtRows').replaceChildren(); filter.replaceChildren();
   search.value=''; $('xtStatus').textContent='';
@@ -316,7 +338,8 @@ init();
   const missing=rows.filter(r=>r.include&&r.url==='').length;
   $('xtSkipped').textContent=missing?t('Uten direkte lenke, utelates ved eksport')+' · '+missing:'';
   save.disabled=n===missing;
-  $('xtEnter').disabled=!n;
+  $('xtEnter').disabled=$('xtFull').disabled=n===missing;
+  $('xtQuick').disabled=!n;
   $('xtMove').disabled=!matches.some(r=>r.include);
  }
  function render(start=0){
@@ -407,6 +430,7 @@ init();
    if(token!==generation||!dialog.open)return;
    const data=await api(source,payload);
    if(token!==generation||!dialog.open)return;
+   guide=source==='xtream'?server.replace(/[/]+$/,'')+'/xmltv.php?'+new URLSearchParams({username:user,password}):'';
    prefix=server.replace(/\/+$/,'')+'/live/'+encodeURIComponent(user)+'/'+encodeURIComponent(password)+'/';
    rows=data.map(r=>({...r,group:r.group.trim()||t('Uten gruppe'),include:true}));
    form.reset();form.hidden=true;$('xtEditor').hidden=false;

@@ -1,4 +1,14 @@
 const translations={
+ "Åpne full editor": {
+  "en": "Open full editor",
+  "de": "Vollständigen Editor öffnen",
+  "fr": "Ouvrir l’éditeur complet"
+ },
+ "Lag en statisk 5.3.3-liste? Lokale sikkerhetskopier kan inneholde passord. Ikke del dem.": {
+  "en": "Create a static 5.3.3 list? Local backups may contain passwords. Keep them private.",
+  "de": "Statische 5.3.3-Liste erstellen? Lokale Sicherungen können Passwörter enthalten. Nicht teilen.",
+  "fr": "Créer une liste statique 5.3.3 ? Les sauvegardes locales peuvent contenir des mots de passe. Ne les partagez pas."
+ },
  "Velg importkilde": {
   "en": "Choose import source",
   "de": "Importquelle wählen",
