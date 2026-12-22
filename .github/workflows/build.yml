@@ -10,6 +10,14 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           run-id: 51066830353
+          name: editor-Windows
+          path: editor-Windows
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51067822853
+          name: editor-macOS
+          path: editor-macOS
           github-token: ${{ github.token }}
       - env:
           GH_TOKEN: ${{ github.token }}
