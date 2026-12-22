@@ -80,7 +80,7 @@ def stalker(data):
         raise ValueError
     client = build_opener(NoRedirect(), HTTPCookieProcessor(CookieJar()))
     headers = {'Cookie':'mac='+quote(mac, safe='')+'; stb_lang=en; timezone=UTC',
-               'Accept':'application/json', 'User-Agent':'TiviMate Backup Editor Test 3'}
+               'Accept':'application/json', 'User-Agent':'TiviMate Backup Editor v2.0.2 Public'}
 
     def call(kind, action, **params):
         q = urlencode(dict(type=kind, action=action, JsHttpRequest='1-xml', **params))

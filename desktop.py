@@ -75,11 +75,11 @@ def main():
             raise
         return
     if sys.platform=='darwin':
-        home=Path.home()/'Library'/'Application Support'/'TiviMate Backup Editor Test 3'
+        home=Path.home()/'Library'/'Application Support'/'TiviMate Backup Editor Public'
     elif sys.platform=='win32':
-        home=Path(os.environ.get('LOCALAPPDATA', str(Path.home()))) / 'TiviMate Backup Editor Test 3'
+        home=Path(os.environ.get('LOCALAPPDATA', str(Path.home()))) / 'TiviMate Backup Editor Public'
     else:
-        home=Path.home()/'.local'/'share'/'tivimate-backup-editor-test3'
+        home=Path.home()/'.local'/'share'/'tivimate-backup-editor-public'
     home.mkdir(parents=True,exist_ok=True,mode=0o700)
     server=ThreadingHTTPServer(('127.0.0.1',0),app.Handler)
     server.password=secrets.token_urlsafe(32)

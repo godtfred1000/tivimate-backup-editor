@@ -1,31 +1,31 @@
-# TiviMate Backup Editor 2.0.1 — Public
-Independent offline desktop utility by Hansen IT Support. Not affiliated with TiviMate.
+# TiviMate Backup Editor 2.0.2 — Public
+Independent local desktop utility by Hansen IT Support. Not affiliated with TiviMate.
 
 **English · Norsk · Deutsch · Français** — choose your language in the top bar. The interface defaults to your browser language. Channel names and programme titles remain in the source language.
 
 ## Download / Last ned / Herunterladen / Télécharger
 
-### [⬇ macOS — Download DMG (Apple Silicon / M-series)](https://github.com/godtfred1000/tivimate-backup-editor/releases/download/v2.0.1/TiviMate-Backup-Editor-Mac-arm64-v2.0.1.dmg)
+### [⬇ macOS — Download DMG (Apple Silicon / M-series)](https://github.com/godtfred1000/tivimate-backup-editor/releases/download/v2.0.2/TiviMate-Backup-Editor-Mac-arm64-v2.0.2.dmg)
 
-### [⬇ Windows — Download EXE (64-bit)](https://github.com/godtfred1000/tivimate-backup-editor/releases/download/v2.0.1/TiviMate-Backup-Editor-Windows-x64-v2.0.1.exe)
+### [⬇ Windows — Download EXE (64-bit)](https://github.com/godtfred1000/tivimate-backup-editor/releases/download/v2.0.2/TiviMate-Backup-Editor-Windows-x64-v2.0.2.exe)
 
-[Release v2.0.1 — files and release notes](https://github.com/godtfred1000/tivimate-backup-editor/releases/tag/v2.0.1)
+[Release v2.0.2 — files and release notes](https://github.com/godtfred1000/tivimate-backup-editor/releases/tag/v2.0.2)
 
 Pre-release · unsigned/not notarized · Mac Intel not included.
 
 ## Compatibility / Kompatibilitet / Kompatibilität / Compatibilité
 - macOS Apple Silicon (arm64); Windows x64.
-- **Input:** a `.tmb` backup originally created in TiviMate **5.3.3**.
+- **Backup input:** a `.tmb` backup originally created in TiviMate **5.3.3**.
 - The editor recognizes encrypted ZIP backups like those from 5.2 and flags possible v2 files from 6.0. Neither format can be imported or exported. A rejected file leaves the current session open.
-- **Output:** a new legacy `.tmb` backup, intended for restoration in TiviMate 5.3.3 or migration to TiviMate 6.0.0. Restoration of 5.3.3 backups in **6.0.0 Beta 2** has been [reported by users](https://www.reddit.com/r/TiviMate/comments/1ymc2su/tivimate_600_beta_2/); restoration of editor-modified files in that beta has not been independently verified for all devices/builds.
+- **Backup output:** a new legacy `.tmb` backup, intended for restoration in TiviMate 5.3.3 or migration to TiviMate 6.0.0. Restoration of 5.3.3 backups in **6.0.0 Beta 2** has been [reported by users](https://www.reddit.com/r/TiviMate/comments/1ymc2su/tivimate_600_beta_2/); restoration of editor-modified files in that beta has not been independently verified for all devices/builds.
 - **Not supported by the editor:** opening or editing backups originally created in TiviMate 6.0.0 (format v2). Keep a copy of the original backup before upgrading.
 - No playlist, channel streams, personal EPG URL, or backup is included.
-- No Raspberry Pi, Cloudflare or remote server integration. All edits are local. Fetching a chosen XMLTV URL or showing remote logos makes network requests to those sources.
+- No Raspberry Pi or Cloudflare integration. Online imports contact the selected provider. All edits are local. Fetching a chosen XMLTV URL or showing remote logos makes network requests to those sources.
 - This is the public release based on the public 1.8 editor, not the private 1.9.x edition.
 
 ## Getting started
 1. Open the Mac app or Windows executable. Your browser opens a local editor automatically.
-2. Import a copy of your own 5.3.3 .tmb backup.
+2. Choose Xtream API, M3U (file or URL) or Stalker to edit a live playlist and export M3U. For backup editing, import a copy of your own 5.3.3 .tmb backup.
 3. Edit channel names, groups, favourites and visibility; reorder groups and channels. Load your own or your provider’s EPG to inspect matches and fill missing or broken logos. Working original logos are protected.
 4. Export a new .tmb and restore it in TiviMate 5.3.3, or try restoring it in 6.0.0 Beta 2. Keep your original backup.
 
@@ -57,16 +57,14 @@ The app is free; donations are optional. A donation dialog is included. [Support
 ## Release checklist
 Verify donation link, run packaged tests on both operating systems, inspect all four interface languages, publish release artifacts and checksums. Do not publish private backups or configuration.
 
-## Xtream API live TV (development build)
+## Xtream API live TV
 Choose Xtream API on the desktop import screen. Enter the trusted provider base URL including port, username and password. Prefer HTTPS. HTTP discloses credentials in transit. The provider receives two read requests for categories and live streams and may log their URLs. Redirects are disabled.
 
 Filter groups, rename a selected group or edit individual names, groups and EPG IDs. Include/exclude applies to all search results across pages. Choose Add to editor to open all checked channels in the main view. Drag groups or channel handles to reorder them. Export includes all checked channels in the current order, even outside the current filter. This builds a local M3U with standard /live/ MPEG-TS URLs. Keep it private because the links contain credentials. Import it as a local M3U playlist in TiviMate. Edits are lost on close or reload. No provider changes, VOD, series, or .tmb conversion.
 
-## Test 3 – separate desktop test build
+## Live playlist workspace
 The three live playlist sources share the two-pane editor. Select channels, add them to the editor, edit, then export before closing. Favorites are copied into a separate group on export. Hidden (unchecked) channels are omitted. Logo previews are optional and contact remote hosts. EPG IDs are editable. Playlist edits never update a provider or create a TiviMate database.
 
 - M3U/M3U8 accepts UTF-8 channel lists with HTTP(S) streams from a local file or direct URL. Relative paths need a remote list. HLS segments, custom player directives and DRM are not imported.
 - Stalker is experimental. Enter the provider URL or endpoint, your registered MAC and optional account credentials. Only direct HTTP(S) playback links are exported. Device-bound sessions, temporary commands and alternative portal APIs may be incompatible. No playback guarantee.
 - TiviMate backup editing is a separate workflow using the 5.3.3 format.
-
-This local build uses its own data folder. Public download links above are for the older public version.
