@@ -65,7 +65,7 @@ Filter groups, rename a selected group or edit individual names, groups and EPG 
 ## Live playlist workspace
 The three live playlist sources share the two-pane editor. Select channels, add them to the editor, edit, then export before closing. Favorites are copied into a separate group on export. Hidden (unchecked) channels are omitted. Logo previews are optional and contact remote hosts. EPG IDs are editable. Choose M3U for the lightweight workspace. In the 2.0.3 test build, Add to editor creates a static 5.3.3 database with automatic playlist updates disabled. Export .tmb works without a template. Xtream adds a provider XMLTV address. Local recovery copies and exports can contain credentials. Never share them.
 
-- M3U/M3U8 accepts UTF-8 channel lists with HTTP(S) streams from a local file or direct URL. Relative paths need a remote list. HLS segments, custom player directives and DRM are not imported.
+- M3U/M3U8 and M3U Plus accept lists up to 128 MiB (including gzip, UTF-8, UTF-16 with BOM and Windows-1252) with HTTP(S) streams from a local file or direct URL. Relative paths need a remote list. HLS segments, custom player directives and DRM are not imported.
 - Stalker is experimental. Enter the provider URL or endpoint, your registered MAC and optional account credentials. Only direct HTTP(S) playback links are exported. Device-bound sessions, temporary commands and alternative portal APIs may be incompatible. No playback guarantee.
 - Original 5.3.3 backups open in the same editor.
 

@@ -1,4 +1,9 @@
 const translations={
+ "Spillelisten er over 128 MiB. Be om en mindre liste med bare direkte-TV.": {
+  "en": "Playlist exceeds 128 MiB. Request a smaller live TV list.",
+  "de": "Liste größer als 128 MiB. Bitte eine kleinere Live-TV-Liste anfordern.",
+  "fr": "Liste de plus de 128 Mio. Demandez une liste TV plus petite."
+ },
  "Vises ikke backupen i TiviMate? Åpne .tmb-filen i en filbehandler på TV-boksen og velg «Åpne med» → TiviMate. Ta en kopi av dagens oppsett før du gjenoppretter.": {
   "en": "Backup missing in TiviMate? Open the .tmb file in a file manager on your TV device and choose “Open with” → TiviMate. Back up your current setup before restoring.",
   "de": "Sicherung in TiviMate nicht sichtbar? Öffnen Sie die .tmb-Datei im Dateimanager der TV-Box und wählen Sie „Öffnen mit“ → TiviMate. Sichern Sie vorher Ihre aktuellen Einstellungen.",
@@ -49,10 +54,10 @@ const translations={
   "de": "Kein Direktlink",
   "fr": "Aucun lien direct"
  },
- "Velg enten én fil på maks 32 MiB eller en nettadresse.": {
-  "en": "Choose one file up to 32 MiB or enter a URL.",
-  "de": "Eine Datei bis 32 MiB oder eine URL angeben.",
-  "fr": "Choisissez un fichier de 32 Mio maximum ou une URL."
+ "Velg enten én fil på maks 128 MiB eller en nettadresse.": {
+  "en": "Choose one file up to 128 MiB or enter a URL.",
+  "de": "Eine Datei bis 128 MiB oder eine URL angeben.",
+  "fr": "Choisissez un fichier de 128 Mio maximum ou une URL."
  },
  "Ingen lesbare TV-kanaler. Kontroller M3U-filen eller adressen.": {
   "en": "No readable TV channels. Check the M3U file or URL.",

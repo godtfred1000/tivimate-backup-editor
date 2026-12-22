@@ -38,22 +38,61 @@ def read(client, request):
     return raw.decode('utf-8-sig')
 
 
+import gzip
+import io
+
+PLAYLIST_LIMIT = 128 * 1024 * 1024
+ATTRIBUTE = re.compile(r"""(?<![\w-])([\w-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^,\s]+))""")
+TOO_LARGE = 'Spillelisten er over 128 MiB. Be om en mindre liste med bare direkte-TV.'
+class Oversize(ValueError):
+    pass
+
+def decode_playlist(raw):
+    if raw.startswith(b'\x1f\x8b'):
+        with gzip.GzipFile(fileobj=io.BytesIO(raw)) as stream:
+            raw = stream.read(PLAYLIST_LIMIT + 1)
+    if len(raw) > PLAYLIST_LIMIT:
+        raise Oversize()
+    if raw.startswith((b'\xff\xfe', b'\xfe\xff')):
+        return raw.decode('utf-16')
+    try:
+        return raw.decode('utf-8-sig')
+    except UnicodeDecodeError:
+        return raw.decode('cp1252',errors='replace')
+
+def metadata(line):
+    attrs = {}
+    cursor = 8
+    for match in ATTRIBUTE.finditer(line, cursor):
+        if ',' in line[cursor:match.start()]:
+            break
+        attrs[match[1].lower()] = next(v for v in match.groups()[1:] if v is not None)
+        cursor = match.end()
+    return attrs, line[cursor:].partition(',')[2].strip()
+
 def m3u(data):
     base = ''
     if 'text' in data:
         text = data['text'].lstrip('\ufeff')
+    elif 'raw' in data:
+        text = decode_playlist(data['raw'])
     else:
-        base = server(data)
-        text = read(build_opener(NoRedirect()), Request(base))
-    if '#EXT-X-TARGETDURATION:' in text or '#EXT-X-STREAM-INF:' in text:
-        raise ValueError
+        base = re.sub(r'&amp;(?=[\w-]+=)', '&', server(data))
+        request = Request(base, headers={'User-Agent':'TiviMate Backup Editor/2.0.3','Accept-Encoding':'gzip'})
+        with build_opener(NoRedirect()).open(request, timeout=60) as response:
+            raw = response.read(PLAYLIST_LIMIT + 1)
+        if len(raw)>PLAYLIST_LIMIT:
+            raise Oversize()
+        text = decode_playlist(raw)
     rows, attrs, name = [], {}, ''
     for line in map(str.strip, text.splitlines()):
-        if line.startswith('#EXTINF:'):
-            header, _, name = re.sub(r'"[^"]*"', lambda m: m[0].replace(',', '\x00'), line).partition(',')
-            name = name.replace('\x00', ',').strip()
-            attrs = dict(re.findall(r'([\w-]+)="([^"]*)"', header.replace('\x00', ',')))
-        elif line.startswith('#EXTGRP:'):
+        tag = line[:32].upper()
+        if tag.startswith(('#EXT-X-TARGETDURATION:', '#EXT-X-STREAM-INF:')):
+            raise ValueError
+        if tag.startswith('#EXTINF:'):
+            if len(line)>65536: raise ValueError
+            attrs,name = metadata(line)
+        elif tag.startswith('#EXTGRP:'):
             attrs['group-title'] = line[8:].strip()
         elif line and not line.startswith('#'):
             link = urljoin(base, line) if base else line

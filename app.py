@@ -380,9 +380,9 @@ class Handler(BaseHTTPRequestHandler):
         try:
             c=SimpleCookie(self.headers.get('Cookie',''));return SESSIONS.get(c['session'].value)
         except (KeyError,ValueError):return None
-    def body(self):
+    def body(self,limit=MAX):
         n=int(self.headers.get('Content-Length','0'))
-        if n<1 or n>MAX:raise ValueError('Ugyldig filstørrelse.')
+        if n<1 or n>limit:raise ValueError('Ugyldig filstørrelse.')
         return self.rfile.read(n)
     def desktop_guard(self):
         if not getattr(self.server,'desktop',False):return True
@@ -437,7 +437,12 @@ class Handler(BaseHTTPRequestHandler):
             if not (getattr(self.server, "desktop", False) and self.desktop_guard() and self.session()):
                 return self.reply(403, {"error": "Kun lokal tilgang."})
             try:
-                channels = fetch(json.loads(self.body()))
+                if self.path=='/api/m3u' and self.headers.get_content_type()=='application/octet-stream':
+                    channels = fetch({'raw':self.body(sources.PLAYLIST_LIMIT)})
+                else:
+                    channels = fetch(json.loads(self.body()))
+            except sources.Oversize:
+                return self.reply(400, {"error": sources.TOO_LARGE})
             except Exception:
                 return self.reply(400, {"error": error})
             return self.reply(200, channels)

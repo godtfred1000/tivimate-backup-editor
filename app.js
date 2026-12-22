@@ -215,7 +215,7 @@ init();
  }
  $('xtOpen').onclick=()=>openSource('xtream','Xtream API');
  $('stOpen').onclick=()=>openSource('stalker','Stalker Portal');
- $('m3Open').onclick=()=>openSource('m3u','M3U / M3U8');
+ $('m3Open').onclick=()=>openSource('m3u','M3U / M3U Plus / M3U8');
  $('xtLogos').onchange=()=>render(offset);
  $('xtClose').onclick=close;
  dialog.oncancel=e=>{e.preventDefault();close()};
@@ -415,8 +415,8 @@ init();
   e.preventDefault();
   const server=$('xtServer').value.trim();
   const file=$('m3File').files[0];
-  if(mode==='m3u'&&(!server===!file||file?.size>33554432)){
-   $('xtStatus').textContent=t('Velg enten én fil på maks 32 MiB eller en nettadresse.');return;
+  if(mode==='m3u'&&(!server===!file||file?.size>134217728)){
+   $('xtStatus').textContent=t('Velg enten én fil på maks 128 MiB eller en nettadresse.');return;
   }
   const user=$('xtUser').value, password=$('xtPass').value;
   const allowHttp=/^http:/i.test(server);
@@ -426,9 +426,9 @@ init();
   $('xtStatus').textContent=t('Henter kanaler …');
   try{
    const source=mode;
-   const payload=source==='m3u'?(file?{text:await file.text()}:{server,allowHttp}):{server,user,password,allowHttp,mac:$('stMac').value};
+   const payload=source==='m3u'?(file?file:{server,allowHttp}):{server,user,password,allowHttp,mac:$('stMac').value};
    if(token!==generation||!dialog.open)return;
-   const data=await api(source,payload);
+   const data=await api(source,payload,source==='m3u'&&!!file);
    if(token!==generation||!dialog.open)return;
    guide=source==='xtream'?server.replace(/[/]+$/,'')+'/xmltv.php?'+new URLSearchParams({username:user,password}):'';
    prefix=server.replace(/\/+$/,'')+'/live/'+encodeURIComponent(user)+'/'+encodeURIComponent(password)+'/';

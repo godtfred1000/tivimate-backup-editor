@@ -50,3 +50,23 @@ if __name__=='__main__':
             raise AssertionError
         provider.shutdown()
     print('PASS: M3U and Stalker')
+
+if __name__=='__main__':
+    import gzip
+    plus = """#EXTM3U
+#EXTINF:-1 TVG-ID = 'nrk.no' tvg-logo="https://example.invalid/logo.png" group-title="TV, Norge",Øst, HD
+https://example.invalid/live/2.ts
+"""
+    class Plus(Demo):
+        def do_GET(self):
+            assert self.path=='/get.php?type=m3u_plus&output=ts'
+            self.send_response(200)
+            self.send_header('Content-Encoding','gzip')
+            self.end_headers()
+            self.wfile.write(gzip.compress(plus.encode()))
+    with start(Plus) as provider:
+        result=src.m3u(dict(server=f'http://127.0.0.1:{provider.server_port}/get.php?type=m3u_plus&amp;output=ts',allowHttp=True))
+        assert result==src.m3u(dict(raw=plus.encode('utf-16')))==src.m3u(dict(raw=plus.encode('cp1252')))
+        assert result[0]['group']=='TV, Norge' and result[0]['epg']=='nrk.no' and result[0]['name']=='Øst, HD'
+        assert result[0]['logo'].endswith('logo.png')
+    print('PASS M3U Plus URL, gzip, UTF-16, CP1252, extended metadata')
