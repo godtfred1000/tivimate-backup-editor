@@ -69,4 +69,5 @@ https://example.invalid/live/2.ts
         assert result==src.m3u(dict(raw=plus.encode('utf-16')))==src.m3u(dict(raw=plus.encode('cp1252')))
         assert result[0]['group']=='TV, Norge' and result[0]['epg']=='nrk.no' and result[0]['name']=='Øst, HD'
         assert result[0]['logo'].endswith('logo.png')
+        provider.shutdown()
     print('PASS M3U Plus URL, gzip, UTF-16, CP1252, extended metadata')
